@@ -1,4 +1,4 @@
-Once you've setup the generator as explained in [this part](#library-integration), metadata will be generated for the macroed entities contained in included files.
+Once you've setup the generator as explained in [this part](https://github.com/jsoysouvanh/Refureku/#getting-started), metadata will be generated for the macroed entities contained in included files.
 To integrate those reflection metadata to your program, you'll have to follow a few steps:
 1. Include the generated file to your header file. For example, if your file is called "Example.h", you'll have to include "Example.rfk.h" (generated file extension and location are customizable). This include **MUST** be the last included file.
 

@@ -2,8 +2,8 @@
 - [[Reflect entities]]
 - Framework Overview
   - Archetype
-    - [[Structs &amp; Classes]](Structs-&-Classes)
-    - [[Enums &amp; Enum values]]
+    - [Structs & Classes](Structs-&-Classes)
+    - [Enums & Enum values](Enums-&-Enum-values)
   - [[Fields]]
   - [[Methods]]
   - [[Namespaces]]
