@@ -1,0 +1,4 @@
+
+You can customize a wide range of settings by modifying the FileParser and the FileGenerator classes. However, for a simple use of the library, you will probably not have extra energy to spend in modifying/recompiling the generator source code. For that reason, most of the settings are editable in the RefurekuSettings.toml file. You can have a look at the different settings by reading [this section](https://github.com/jsoysouvanh/Kodgen#fileparser) and [this section](https://github.com/jsoysouvanh/Kodgen#filegenerator).
+
+If you are integrating Refureku generator to your program, you will find all the information you need in [Kodgen's README](https://github.com/jsoysouvanh/Kodgen#kodgen). Just keep in mind that you will need to extend rfk::FileParser and rfk::FileGenerator **instead of** kodgen::FileParser and kodgen::FileGenerator.

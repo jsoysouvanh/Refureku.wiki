@@ -6,11 +6,11 @@ To integrate those reflection metadata to your program, you'll have to follow a 
 	```cpp
 	//This file is Example.h
 	#pragma once
-	
+
 	#include <string>
-	
+
 	#include "AnotherExample.h"
-	
+
 	//The Generated folder depends on the outputDirectory setting
 	//The ".rfk.h" extension depends on the generatedFilesExtension setting
 	#include "Generated/Example.rfk.h"
@@ -18,7 +18,7 @@ To integrate those reflection metadata to your program, you'll have to follow a 
 2. Add the reflection macro to any entity you want to reflect. Reflection macros are customizable with the [entityType]MacroName setting. For classes and structs, an additional macro [ClassName]_GENERATED has to be inserted just before closing the struct/class.
 	```cpp
 	namespace ExampleNamespace RFKNamespace() {}
-	
+
 	class RFKClass() ExampleClass
 	{
 	    RFKField()
