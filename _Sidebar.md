@@ -1,6 +1,5 @@
 [[Home]]
 - [[Reflect entities]]
-
 - Framework Overview
   - Archetype
     - [Structs & Classes](Structs-&-Classes)
