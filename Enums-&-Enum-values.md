@@ -1,4 +1,3 @@
-
 Just like structs and classes, we can reflect enums. If an enum is reflected, nested enum values will automatically be reflected too, but it is still possible to add [properties](#properties) to them.
 
 ```cpp
