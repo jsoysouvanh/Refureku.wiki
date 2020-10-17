@@ -1,6 +1,4 @@
-
-Field and StaticField classes handle information about a class or struct reflected field.
-Usage example:
+Reflect fields:
 
 ```cpp
 #pragma once
@@ -23,6 +21,7 @@ class RFKClass() ExampleClass
 File_GENERATED
 ```
 
+Retrieve fields info and read/write to them:
 ```cpp
 #include "ExampleClass.h"
 
