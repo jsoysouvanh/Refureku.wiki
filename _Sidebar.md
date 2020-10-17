@@ -4,7 +4,9 @@
   - Archetype
     - [Structs & Classes](Structs-&-Classes)
     - [Enums & Enum values](Enums-&-Enum-values)
+  - [[Variables]]
   - [[Fields]]
+  - [[Functions]]
   - [[Methods]]
   - [[Namespaces]]
 - [[Properties]]
