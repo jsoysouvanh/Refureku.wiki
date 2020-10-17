@@ -1,4 +1,3 @@
-
 The Class and Struct classes inherit from Archetype and contain additional data such as fields and methods. Class and Struct are not different from each other in the current library implementation, but are still separated to allow further development.
 
 Consider the following header file, let's say ExampleClass.h:
