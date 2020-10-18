@@ -14,25 +14,13 @@ class RFKClass() ExampleClass
 
     public:
         RFKMethod()
-        int method(int i)
-        {
-            std::cout << "int method(int i)" << std::endl;
-            return i;
-        }
+        int method(int i) { return i; }
 
         RFKMethod()        
-        int method(int i) const
-        {
-            std::cout << "int method(int i) const" << std::endl;
-            return i;
-        }
+        int method(int i) const { return i; }
 
         RFKMethod()
-        int method(float f)
-        {
-            std::cout << "int method(float f)" << std::endl;
-            return (int)f;
-        }
+        int method(float f) { return (int)f; }
 
     ExampleClass_GENERATED
 };
