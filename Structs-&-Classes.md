@@ -22,7 +22,7 @@ File_GENERATED
 
 ## Retrieve structs/classes metadata:
 
-Method 1: From the concrete struct/class type
+#### Method 1 - From the concrete struct/class type
 ```cpp
 #include "ExampleClass.h"
 
@@ -32,7 +32,7 @@ rfk::Struct const& s = ExampleStruct::staticGetArchetype();
 rfk::Class const& c = ExampleClass::staticGetArchetype();
 ```
 
-Method 2: From the struct/class name:
+#### Method 2 - From the struct/class name:
 ```cpp
 #include <Refureku/Refureku.h>
 //Don't need to include ExampleClass.h, however ExampleClass.h must be included somewhere in the program
@@ -43,8 +43,8 @@ rfk::Struct const* s = rfk::Database::getStruct("ExampleStruct");
 rfk::Class const* c = rfk::Database::getClass("ExampleClass");
 ```
 
-Method 3: From an instance of the struct/class, when this class inherits directly or indirectly from rfk::ReflectedObject, and has the [DynamicGetArchetype property](#dynamicgetarchetype-struct--class):  
-
+#### Method 3 - From an instance of the struct/class
+This works **ONLY IF** this class inherits directly or indirectly from rfk::ReflectedObject, and has the [DynamicGetArchetype property](#dynamicgetarchetype-struct--class):
 ```cpp
 //ExampleStruct.h
 #pragma once
@@ -77,6 +77,8 @@ rfk::ReflectedObject* instance = s.makeInstance<rfk::ReflectedObject>();
 rfk::Struct const& s2 = instance->getArchetype();
 
 std::cout << std::boolalpha << (&s == &s2) << std::endl; //true
+
+delete instance;
 ```
 
 ## Available information
@@ -98,6 +100,8 @@ Consider this header file:
 ```cpp
 //ExampleStruct.h
 #pragma once
+
+#include "Generated/ExampleStruct.rfk.h"
 
 struct RFKStruct() ExampleStructBase
 {
@@ -148,19 +152,22 @@ rfk::Struct const& sbase = ExampleStructBase::staticGetArchetype();
 rfk::Struct const& s = ExampleStruct::staticGetArchetype();
 ```
 
-- getNestedStruct / getNestedClass / getNestedEnum: Retrieve any reflected archetype nested inside a reflected struct/class. You can optionaly specify a specific access specifier:
+### getNestedStruct / getNestedClass / getNestedEnum
+Retrieve any reflected archetype nested inside a reflected struct/class. You can optionaly specify a specific access specifier:
 ```cpp
 rfk::Struct const* snested = s.getNestedStruct("NestedStruct", rfk::EAccessSpecifier::Protected);
 ```
 
-- getField / getFields / getStaticField / getStaticFields: Retrieve a field from the struct/class. You can optionally narrow the research with 2nd and 3rd arguments:
+### getField / getFields / getStaticField / getStaticFields
+Retrieve a field from the struct/class. You can optionally narrow the research with 2nd and 3rd arguments:
 ```cpp
 rfk::Field const* baseField = s.getField("baseField", rfk::EFieldFlags::Protected, true); //3rd argument -> consider inherited fields
 rfk::StaticField const* staticField = s.getStaticField("staticField"); //default value for 2nd argument matches everything
 ```
 Head to the [[Fields]] section for rfk::Field rfk::StaticField usage explanation.
 
-- getMethod / getMethods / getStaticMethod / getStaticMethods: Retrieve a method from the struct/class. You can optionally narrow the research with 2nd and 3rd arguments:
+### getMethod / getMethods / getStaticMethod / getStaticMethods
+Retrieve a method from the struct/class. You can optionally narrow the research with 2nd and 3rd arguments:
 ```cpp
 rfk::StaticMethod const* baseStaticMethod = s.getStaticMethod("baseStaticMethod", rfk::EMethodFlags::Default, true);
 
@@ -170,3 +177,25 @@ rfk::Method const* method2 = s.getMethod<void(int) const>("method");
 rfk::Method const* method3 = s.getMethod<void(float)>("method");
 ```
 Head to the [[Methods]] section for rfk::Method and rfk::StaticMethod usage explanation.
+
+### makeInstance
+Create an instance of the struct/class:
+```cpp
+void* instance = s.makeInstance(); //Store an ExampleStruct* in a void*
+ExampleStructBase* instance2 = s.makeInstance<ExampleStructBase>(); //Store an ExampleStruct in a ExampleStructBase*
+
+//Must delete instances manually
+delete instance;
+delete instance2;
+```
+
+You can also call makeInstance with parameters if you have a corresponding [CustomInstantiator](https://github.com/jsoysouvanh/Refureku/wiki/Properties#custominstantiator-method) method in your struct/class.
+
+### isBaseOf / inherhitsFrom
+Check whether a struct/class is the base class of or inherits from another struct/class.
+```cpp
+s.isBaseOf(sbase); //false
+s.isBaseOf(s); //true
+s.inheritsFrom(sbase); //true
+s.inheritsFrom(s); //false
+```
