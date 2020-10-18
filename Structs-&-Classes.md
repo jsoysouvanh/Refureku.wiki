@@ -19,7 +19,8 @@ class RFKClass() ExampleClass
 
 File_GENERATED
 ```
-> **Note:** Don't forget to write [ClassName]_GENERATED at the very end of your class/struct to inject generated code!  
+> **Note:** Don't forget to write [ClassName]_GENERATED at the very end of your class/struct to inject generated code!   
+
 > **Note 2:** The reflection macro names can be changed by modifying the FileParserFactory::parsingSettings.propertyParsingSettings.structMacroName and classMacroName settings.
 
 ## Retrieve structs/classes metadata
