@@ -3,7 +3,7 @@
 - Framework Overview
   - Archetype
     - [Structs & Classes](Structs-&-Classes)
-    - [Enums & Enum values](Enums-&-Enum-values)
+    - [Enums](Enums-&-Enum-values)
   - [[Variables]]
   - [[Fields]]
   - [[Functions]]
