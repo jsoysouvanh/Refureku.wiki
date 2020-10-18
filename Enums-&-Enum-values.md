@@ -10,9 +10,9 @@ When an enum is reflected, its values will automatically be reflected too, but i
 
 enum class RFKEnum() ExampleEnum
 {
-	ExampleValue1 = 0u,
-	ExampleValue2 RFKEnumVal() = 42u,
-	ExampleValue3
+    ExampleValue1 = 0u,
+    ExampleValue2 RFKEnumVal() = 42u,
+    ExampleValue3
 };
 
 File_GENERATED
@@ -55,3 +55,49 @@ In rfk::EnumValue, you have access to the following fields (among others):
 - value: value of the enum value (as int64)
 
 ## Available methods
+Consider the following header:
+```cpp
+//Example.h
+#pragma once
+
+#include "Generated/Example.rfk.h"
+
+enum class RFKEnum() ExampleEnum
+{
+    ExampleValue1 = 0u,
+    ExampleValue2 RFKEnumVal() = 42u,
+    ExampleValue3
+};
+
+File_GENERATED
+```
+
+```cpp
+#include "Example.h"
+
+//...
+
+//Retrieve metadata first
+rfk::Enum const* e = rfk::getEnum<ExampleEnum>();
+```
+
+### Enum::getEnumValue
+Retrieve an enum value from the enum.
+```cpp
+rfk::EnumValue const* ev = e->getEnumValue("ExampleValue1");
+rfk::EnumValue const* ev2 = e->getEnumValue(0);
+
+ev->value; //0
+ev2->name; //"ExampleValue1"
+```
+
+### EnumValue::as
+Shortcut to cast an enum value to any integral/enum type.
+```cpp
+rfk::EnumValue const* ev = e->getEnumValue("ExampleValue1");
+
+switch (ev->as<ExampleEnum>())
+{
+    //...
+}
+```
