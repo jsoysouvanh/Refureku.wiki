@@ -19,6 +19,7 @@ class RFKClass() ExampleClass
 
 File_GENERATED
 ```
+> **Note:** Don't forget to write [ClassName]_GENERATED at the very end of your class/struct to inject generated code!
 
 ## Retrieve structs/classes metadata
 
