@@ -1,24 +1,31 @@
-Reflect non-member variables:
+## Reflect non-member variables
 
 ```cpp
-//VariableExample.h
+//Example.h
+#include <string>
+
 #pragma once
 
-#include "Generated/VariableExample.rfk.h"
+#include "Generated/Example.rfk.h"
 
 RFKVariable()
 static int staticVariable;
 
-namespace ExampleNamespace RFKNamespace()
-{
-    RFKVariable()
-    float variableInsideReflectedNamespace;
-}
+RFKVariable()
+extern std::string normalVariable;
 
 File_GENERATED
 ```
+```cpp
+//Example.cpp
+#include "Example.h"
 
-We can manipulate those variables with the following code:
+std::string normalVariable = "example";
+```
+
+> **Note:** For variables with internal linkage (like static variables), you can't know which translation unit's version will be registered to the database if they are included in different source files.
+
+## Retrieve variables metadata
 
 ```cpp
 #include <Refureku/Refureku.h>
@@ -26,14 +33,88 @@ We can manipulate those variables with the following code:
 //...
 
 rfk::Variable const* staticVar = rfk::Database::getVariable("staticVariable");
-
-staticVar->getData<int>();
-
-//<int> can be ommited thanks to template deduction
-//Template must be specified if template deduction fails
-staticVar->setData(32);
-
-rfk::Variable const* namespaceVar = rfk::Database::getNamespace("ExampleNamespace")->getVariable("variableInsideReflectedNamespace");
+rfk::Variable const* normalVar = rfk::Database::getVariable("normalVariable");
 ```
 
-> **Note:** For variables with internal linkage (like static variables), you can't know which translation unit's version will be registered to the database if they are included in different source files.
+## Available information
+In rfk::Variable, you have access to the following fields (among others):
+- id: unique id of this entity
+- name: name of the variable
+- properties: all the simple and complex properties attached to the enum
+- address: address of the variable in memory
+- type: struct containing information about the type of the variable (including its archetype)
+
+## Available methods
+```
+#include <Refureku/Refureku.h>
+
+//...
+
+rfk::Variable const* staticVar = rfk::Database::getVariable("staticVariable");
+rfk::Variable const* normalVar = rfk::Database::getVariable("normalVariable");
+```
+
+### getData
+Retrieve the data contained in the variable.
+
+- if the provided type is a value type, a copy of the variable is returned:
+```cpp
+staticVar->getData<int>(); //2
+normalVar->getData<std::string>(); //"example"
+```
+
+- if the provided type is a lvalue reference, a reference to the variable is returned:
+```cpp
+staticVar->getData<int>(); //0
+
+staticVar->getData<int&>() = 42;
+
+staticVar->getData<int>(); //42
+```
+
+- if the provided type is a rvalue reference, the variable content is moved:
+```cpp
+std::string moveCtored = normalVar->getData<std::string&&>();
+
+moveCtored; //"example"
+normalVar->getData<std::string>(); //"" empty string
+```
+
+### setData
+Set the value of the variable:
+
+- if the provided type is a value or lvalue reference, the variable is copy-assigned:
+```cpp
+staticVar->setData(2); //can omit <int> template thanks to template deduction
+staticVar->getData<int>(); //2
+
+int i = 42;
+staticVar->setData(i);
+staticVar->getData<int>(); //42
+```
+
+- if the provided type is a rvalue reference, the variable is move-assigned:
+```cpp
+std::string s = "another example";
+
+normalVar->setData(std::move(s));
+
+normalVar->getData<std::string>(); //"another example"
+s; //"" empty string
+```
+
+**BE CAREFUL:** If template deduction fails, you might write data to unknown memory:
+```cpp
+normalVar->setData("aa"); //This is deduced as a const char(&)[3], so it won't even compile
+
+//Do this instead
+normalVar->setData<std::string>("aa");
+```
+```cpp
+staticVar->setData(42.0f); //It compiles! but no implicit conversion, so set a float inside an int memory...
+staticVar->getData<int>(); //Not 42 (I got 1109917696 on my computer)
+
+//Do this instead
+staticVar->setData<int>(42.0f); //Force conversion float -> int
+staticVar->getData<int>(); //42
+```
