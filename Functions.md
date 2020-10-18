@@ -89,7 +89,7 @@ catch (rfk::ArgCountMismatch const& e)
 ```
 
 ### checkedInvoke
-Invoke the method with the provided arguments, and discard the return value if there is any.
+Invoke the method with the provided arguments, and discard the return value if there is any.  
 The only difference with invoke is that argument count AND types are checked (type checking correctly works when called with reflected types), both in debug and release mode.
 ```cpp
 try
