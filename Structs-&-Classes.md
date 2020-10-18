@@ -19,7 +19,8 @@ class RFKClass() ExampleClass
 
 File_GENERATED
 ```
-> **Note:** Don't forget to write [ClassName]_GENERATED at the very end of your class/struct to inject generated code!
+> **Note:** Don't forget to write [ClassName]_GENERATED at the very end of your class/struct to inject generated code!  
+> **Note 2:** The reflection macro names can be changed by modifying the FileParserFactory::parsingSettings.propertyParsingSettings.structMacroName and classMacroName settings.
 
 ## Retrieve structs/classes metadata
 
@@ -84,7 +85,7 @@ delete instance;
 
 ## Available information
 In rfk::Struct and rfk::Class, you have access to the following fields:
-- id: unique id of this archetype
+- id: unique id of the entity
 - name: name of the struct/class
 - memorySize: size in bytes of an instance of this struct/class
 - properties: all the simple and complex properties attached to this struct/class
