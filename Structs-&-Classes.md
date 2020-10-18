@@ -1,6 +1,6 @@
 The Class and Struct classes inherit from Archetype and contain additional data such as fields and methods. Class and Struct are not different from each other in the current library implementation but are still separated to allow further development.
 
-## Reflect classes and structs:
+## Reflect classes and structs
 ```cpp
 //ExampleClass.h
 #pragma once
@@ -20,7 +20,7 @@ class RFKClass() ExampleClass
 File_GENERATED
 ```
 
-## Retrieve structs/classes metadata:
+## Retrieve structs/classes metadata
 
 #### Method 1 - From the concrete struct/class type
 ```cpp
