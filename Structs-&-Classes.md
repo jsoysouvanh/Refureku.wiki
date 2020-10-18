@@ -101,16 +101,37 @@ Consider this header file:
 
 struct RFKStruct() ExampleStructBase
 {
+    protected:
+        RFKField()
+        int baseField;
+
+    public:
+        RFKMethod()
+        static void baseStaticMethod() {}
+
     ExampleStructBase_GENERATED
 };
 
 struct RFKStruct() ExampleStruct : public ExampleStructBase
 {
+    private:
+        RFKField()
+        static ExampleStructBase* staticField;
+
     protected:
         struct RFKStruct() NestedStruct
         {
             NestedStruct_GENERATED
         };
+
+        RFKMethod()
+        void method(int i) {}
+        
+        RFKMethod()        
+        void method(int i) const {}
+
+        RFKMethod()
+        void method(float f) {}
 
     ExampleStruct_GENERATED
 };
@@ -127,7 +148,25 @@ rfk::Struct const& sbase = ExampleStructBase::staticGetArchetype();
 rfk::Struct const& s = ExampleStruct::staticGetArchetype();
 ```
 
-- getNestedStruct / getNestedClass / getNestedEnum: Allows to retrieve any reflected archetype nested inside a struct/class
+- getNestedStruct / getNestedClass / getNestedEnum: Retrieve any reflected archetype nested inside a reflected struct/class. You can optionaly specify a specific access specifier:
 ```cpp
-rfk::Struct const* snested = s.getNestedStruct("NestedStruct");
+rfk::Struct const* snested = s.getNestedStruct("NestedStruct", rfk::EAccessSpecifier::Protected);
 ```
+
+- getField / getFields / getStaticField / getStaticFields: Retrieve a field from the struct/class. You can optionally narrow the research with 2nd and 3rd arguments:
+```cpp
+rfk::Field const* baseField = s.getField("baseField", rfk::EFieldFlags::Protected, true); //3rd argument -> consider inherited fields
+rfk::StaticField const* staticField = s.getStaticField("staticField"); //default value for 2nd argument matches everything
+```
+Head to the [[Fields]] section for rfk::Field rfk::StaticField usage explanation.
+
+- getMethod / getMethods / getStaticMethod / getStaticMethods: Retrieve a method from the struct/class. You can optionally narrow the research with 2nd and 3rd arguments:
+```cpp
+rfk::StaticMethod const* baseStaticMethod = s.getStaticMethod("baseStaticMethod", rfk::EMethodFlags::Default, true);
+
+//Use the templated version of getMethod / getStaticMethod to select a specific overload
+rfk::Method const* method1 = s.getMethod<void(int)>("method");
+rfk::Method const* method2 = s.getMethod<void(int) const>("method");
+rfk::Method const* method3 = s.getMethod<void(float)>("method");
+```
+Head to the [[Methods]] section for rfk::Method and rfk::StaticMethod usage explanation.
