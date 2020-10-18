@@ -37,7 +37,6 @@ In rfk::Field and rfk::StaticField, you have access to the following fields (amo
 - properties: all simple and complex properties attached to the field
 - type: struct containing information about the type of the field (including its archetype)
 - memoryOffset (Field only): Offset in bytes of this field in the struct/class
-- 
 
 ## Available methods
 ```cpp
