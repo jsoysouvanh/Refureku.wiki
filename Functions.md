@@ -67,7 +67,7 @@ rfk::Function const* f = rfk::Database::getFunction("freeFunction");
 ```
 
 ### invoke
-Invoke the method with the provided arguments, and discard the return value if there is any.  
+Invoke the function with the provided arguments, and discard the return value if there is any.  
 **In debug mode**, invoke checks that you feed the correct number of arguments to the function call (parameter type is not checked). If the number of passed parameter is incorrect, a rfk::ArgCountMismatch exception is thrown.  
 **In release mode**, invoke won't check anything (expect a crash or potential unexpected behavior when used with bad arguments).
 ```cpp
@@ -89,7 +89,7 @@ catch (rfk::ArgCountMismatch const& e)
 ```
 
 ### checkedInvoke
-Invoke the method with the provided arguments, and discard the return value if there is any.  
+Invoke the function with the provided arguments, and discard the return value if there is any.  
 The only difference with invoke is that argument count AND types are checked (type checking correctly works when called with reflected types), both in debug and release mode.
 ```cpp
 try
@@ -109,7 +109,7 @@ catch (rfk::ArgTypeMismatch const& e)
 ```
 
 ### rInvoke
-Invoke the method with the provided arguments, and retrieve the return value.  
+Invoke the function with the provided arguments, and retrieve the return value.  
 The same checks as the [invoke method](https://github.com/jsoysouvanh/Refureku/wiki/Functions#invoke) are performed.
 ```cpp
 try
@@ -130,7 +130,7 @@ catch (rfk::ArgCountMismatch const& e)
 ```
 
 ### checkedRInvoke
-Invoke the method with the provided arguments, and retrieve the return value.  
+Invoke the function with the provided arguments, and retrieve the return value.  
 The same checks as the [checkedInvoke method](https://github.com/jsoysouvanh/Refureku/wiki/Functions#checkedinvoke) are performed.
 ```cpp
 try
