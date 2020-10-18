@@ -11,8 +11,8 @@
 RFKFunction()
 inline int freeFunction(int i)
 {
-	std::cout << "int freeFunction(" << i << ")" << std::endl;
-	return i;
+    std::cout << "int freeFunction(" << i << ")" << std::endl;
+    return i;
 }
 
 File_GENERATED
