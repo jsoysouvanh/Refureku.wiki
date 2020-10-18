@@ -36,7 +36,7 @@ rfk::Class const& c = ExampleClass::staticGetArchetype();
 #### Method 2 - From the struct/class name:
 ```cpp
 #include <Refureku/Refureku.h>
-//Don't need to include ExampleClass.h, however ExampleClass.h must be included somewhere in the program
+//Don't need to include Example.h, however Example.h must be included somewhere in the program
 
 //...
 
