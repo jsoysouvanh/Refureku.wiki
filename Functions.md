@@ -51,8 +51,8 @@ In rfk::Function, you have access to the following fields (among others):
 RFKFunction()
 inline int freeFunction(std::string s)
 {
-	std::cout << "int freeFunction(" << s << ")" << std::endl;
-	return 0;
+    std::cout << "int freeFunction(" << s << ")" << std::endl;
+    return 0;
 }
 
 File_GENERATED
