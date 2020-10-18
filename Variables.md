@@ -40,7 +40,7 @@ rfk::Variable const* normalVar = rfk::Database::getVariable("normalVariable");
 In rfk::Variable, you have access to the following fields (among others):
 - id: unique id of this entity
 - name: name of the variable
-- properties: all the simple and complex properties attached to the enum
+- properties: all simple and complex properties attached to the variable
 - address: address of the variable in memory
 - type: struct containing information about the type of the variable (including its archetype)
 
