@@ -2,10 +2,10 @@ The Class and Struct classes inherit from Archetype and contain additional data 
 
 ## Reflect classes and structs
 ```cpp
-//ExampleClass.h
+//Example.h
 #pragma once
 
-#include "Generated/ExampleClass.rfk.h"
+#include "Generated/Example.rfk.h"
 
 struct RFKStruct() ExampleStruct
 {
@@ -25,7 +25,7 @@ File_GENERATED
 
 #### Method 1 - From the concrete struct/class type
 ```cpp
-#include "ExampleClass.h"
+#include "Example.h"
 
 //...
 
@@ -47,10 +47,10 @@ rfk::Class const* c = rfk::Database::getClass("ExampleClass");
 #### Method 3 - From an instance of the struct/class
 This works **ONLY IF** this class inherits directly or indirectly from rfk::ReflectedObject, and has the [DynamicGetArchetype property](#dynamicgetarchetype-struct--class):
 ```cpp
-//ExampleStruct.h
+//Example.h
 #pragma once
 
-#include "Generated/ExampleStruct.rfk.h"
+#include "Generated/Example.rfk.h"
 
 struct RFKStruct(DynamicGetArchetype) ExampleStruct : public rfk::ReflectedObject
 {
@@ -64,7 +64,7 @@ FILE_GENERATED
 //.cpp
 #include <iostream>
 
-#include "ExampleStruct.h"
+#include "Example.h"
 
 //...
 
@@ -99,10 +99,10 @@ In rfk::Struct and rfk::Class, you have access to the following fields:
 
 Consider this header file:
 ```cpp
-//ExampleStruct.h
+//Example.h
 #pragma once
 
-#include "Generated/ExampleStruct.rfk.h"
+#include "Generated/Example.rfk.h"
 
 struct RFKStruct() ExampleStructBase
 {
@@ -146,7 +146,7 @@ FILE_GENERATED
 
 ```cpp
 #include <iostream>
-#include "ExampleStruct.h"
+#include "Example.h"
 
 //Retrieve metadata first
 rfk::Struct const& sbase = ExampleStructBase::staticGetArchetype();
