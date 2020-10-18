@@ -3,6 +3,10 @@
 - Framework Overview
   - Archetype
     - [Structs & Classes](Structs-&-Classes)
+      - [Reflect](https://github.com/jsoysouvanh/Refureku/wiki/Structs-&-Classes#reflect-classes-and-structs)
+      - [Retrieve metadata](https://github.com/jsoysouvanh/Refureku/wiki/Structs-&-Classes#retrieve-structsclasses-metadata)
+      - [Available fields](https://github.com/jsoysouvanh/Refureku/wiki/Structs-&-Classes#available-information)
+      - [Available methods](https://github.com/jsoysouvanh/Refureku/wiki/Structs-&-Classes#available-methods)
     - [Enums & Enum values](Enums-&-Enum-values)
   - [[Variables]]
   - [[Fields]]
