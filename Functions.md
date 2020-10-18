@@ -34,7 +34,7 @@ In rfk::Function, you have access to the following fields (among others):
 - name: name of the function
 - properties: all simple and complex properties attached to the function
 - returnType: info on the type returned by the function
-- parameters: info on the parameters (their name and type)
+- parameters: info on the parameters of the function (name and type)
 
 > **Note:** returnType and parameters.type work well only when they are reflected types. The archetype field contained in the type will be nullptr when used with non-reflected types.
 
