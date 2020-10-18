@@ -1,48 +1,150 @@
-Reflect non-member functions:
+## Reflect non-member functions
 
 ```cpp
-//FunctionExample.h
+//Example.h
 #pragma once
 
-#include "Generated/FunctionExample.rfk.h"
+#include <iostream>
+
+#include "Generated/Example.rfk.h"
 
 RFKFunction()
-inline int inlineFunction(int i) { return i; }
-
-namespace ExampleNamespace RFKNamespace()
+inline int freeFunction(int i)
 {
-    RFKFunction()
-    void functionInsideNamespace() { }
+	std::cout << "int freeFunction(" << i << ")" << std::endl;
+	return i;
 }
 
 File_GENERATED
 ```
 
-We can manipulate those functions with the following code:
+## Retrieve functions metadata
+```cpp
+#include <Refureku/Refureku.h>
+//Don't need to include Example.h but it must be included in at least one source file
+
+//...
+
+rfk::Function const* f = rfk::Database::getFunction("freeFunction");
+```
+
+## Available information
+In rfk::Function, you have access to the following fields (among others):
+- id: unique id of this entity
+- name: name of the function
+- properties: all simple and complex properties attached to the function
+- returnType: info on the type returned by the function
+- parameters: info on the parameters (their name and type)
+
+> **Note:** returnType and parameters.type work well only when they are reflected types. The archetype field contained in the type will be nullptr when used with non-reflected types.
+
+## Available methods
+```cpp
+//Example.h
+#pragma once
+
+#include <iostream>
+#include <string>
+
+#include "Generated/Example.rfk.h"
+
+RFKFunction()
+inline int freeFunction(std::string s)
+{
+	std::cout << "int freeFunction(" << s << ")" << std::endl;
+	return 0;
+}
+
+File_GENERATED
+```
 
 ```cpp
-#include <iostream>
 #include <Refureku/Refureku.h>
 
 //...
 
-rfk::Function const* inlineFunc = rfk::Database::getFunction("inlineFunction");
-
-//If you want to get the result of the call, use rInvoke
-std::cout << inlineFunc->rInvoke<int>(42) << std::endl; //prints 42
-
-//If you don't care about the result, just call the function with invoke
-inlineFunc->invoke(42);
-
-//Get a function inside a namespace
-rfk::Function const* namespaceFunc = rfk::Database::getNamespace("ExampleNamespace")->getFunction("functionInsideNamespace");
+rfk::Function const* f = rfk::Database::getFunction("freeFunction");
 ```
 
-Get a function from a name and return/parameters type:
-
+### invoke
+Invoke the method with the provided arguments, and discard the return value if there is any.  
+**In debug mode**, invoke checks that you feed the correct number of arguments to the function call (parameter type is not checked). If the number of passed parameter is incorrect, a rfk::ArgCountMismatch exception is thrown.  
+**In release mode**, invoke won't check anything (expect a crash or potential unexpected behavior when used with bad arguments).
 ```cpp
-rfk::Function const* f = rfk::Database::getFunction<int(int)>("inlineFunction");
+try
+{
+    //In this case, template deduction deduces "example" as a const char (&)[8]
+    //so the underlying function will be called with a const char (&)[8]... which leads to a crash
+    //Make sure to specify the template type when template deduction fails, no implicit conversion is made.
+    //f->invoke("example");
+
+    f->invoke<std::string>("example"); //"example" is correctly passed as a string
+    
+    f->invoke<std::string>("example", 1); //throw ArgCountMismatch in debug mode
+}
+catch (rfk::ArgCountMismatch const& e)
+{
+    std::cout << e.what() << std::endl;
+}
 ```
 
-> **Note:** This only works properly when all provided template types (return type as well as argument types) are reflected types. All non-reflected types are considered the same, so you might not get the expected result when used with non-reflected types.
+### checkedInvoke
+Invoke the method with the provided arguments, and discard the return value if there is any.
+The only difference with invoke is that argument count AND types are checked (type checking correctly works when called with reflected types), both in debug and release mode.
+```cpp
+try
+{
+    f->checkedInvoke<std::string>("try"); //correct call
+    f->checkedInvoke("try", 1); //throw ArgCountMismatch
+    f->checkedInvoke("try"); //throw ArgTypeMismatch because "try" is deduced as const char(&)[4]
+}
+catch (rfk::ArgCountMismatch const& e)
+{
+    std::cout << e.what() << std::endl;
+}
+catch (rfk::ArgTypeMismatch const& e)
+{
+    std::cout << e.what() << std::endl;
+}
+```
 
+### rInvoke
+Invoke the method with the provided arguments, and retrieve the return value.  
+The same checks as [the invoke method](https://github.com/jsoysouvanh/Refureku/wiki/Functions/invoke) are performed.
+```cpp
+try
+{
+    //In this case, template deduction deduces "example" as a const char (&)[8]
+    //so the underlying function will be called with a const char (&)[8]... which leads to a crash
+    //Make sure to specify the template type when template deduction fails, no implicit conversion is made.
+    //f->rInvoke<int>("example");
+
+    f->rInvoke<int, std::string>("example"); //0
+
+    f->rInvoke<int, std::string>("example", 1); //throw ArgCountMismatch in debug mode
+}
+catch (rfk::ArgCountMismatch const& e)
+{
+    std::cout << e.what() << std::endl;
+}
+```
+
+### checkedRInvoke
+Invoke the method with the provided arguments, and retrieve the return value.  
+The same checks as [the checkedInvoke method](https://github.com/jsoysouvanh/Refureku/wiki/Functions/checkedinvoke) are performed.
+```cpp
+try
+{
+    f->checkedRInvoke<int, std::string>("try"); //correct call, return 0
+    f->checkedRInvoke<int>("try", 1); //throw ArgCountMismatch
+    f->checkedRInvoke<int>("try"); //throw ArgTypeMismatch because "try" is deduced as const char(&)[4]
+}
+catch (rfk::ArgCountMismatch const& e)
+{
+    std::cout << e.what() << std::endl;
+}
+catch (rfk::ArgTypeMismatch const& e)
+{
+    std::cout << e.what() << std::endl;
+}
+```
