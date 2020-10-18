@@ -1,29 +1,38 @@
-Reflect methods:
+## Reflect methods
 
 ```cpp
+//Example.h
 #pragma once
 
-#include "Generated/ExampleClass.rfk.h"
+#include "Generated/Example.rfk.h"
 
 class RFKClass() ExampleClass
 {
     private:
         RFKMethod()
-        static void staticNoReturnNoParam() {}
-        
-        RFKMethod()
-        void noReturnNoParam() {}
-        
-    protected:
-        RFKMethod()
-        int returnNoParam() const { return 42; }
-
-        RFKMethod()
-        int returnNoParam() { return 43; }
+        static void staticMethod() {}
 
     public:
         RFKMethod()
-        int returnWithParams(float a, float b) { return a + b; }
+        int method(int i)
+        {
+            std::cout << "int method(int i)" << std::endl;
+            return i;
+        }
+
+        RFKMethod()        
+        int method(int i) const
+        {
+            std::cout << "int method(int i) const" << std::endl;
+            return i;
+        }
+
+        RFKMethod()
+        int method(float f)
+        {
+            std::cout << "int method(float f)" << std::endl;
+            return (int)f;
+        }
 
     ExampleClass_GENERATED
 };
@@ -31,33 +40,51 @@ class RFKClass() ExampleClass
 File_GENERATED
 ```
 
-We can manipulate methods with the following code:
+## Retrieve methods metadata
+This is explained in [this section](https://github.com/jsoysouvanh/Refureku/wiki/Structs-&-Classes#getmethod--getmethods--getstaticmethod--getstaticmethods).
 
+## Available information
+in rfk::Method and rfk::StaticMethod, you have access to the following fields (among others):
+- id: unique id of this entity
+- name: name of the method
+- properties: all simple and complex properties attached to the method
+- returnType: info on the type returned by the method
+- parameters: info on the parameters of the method (name and type)
+
+## Available methods
 ```cpp
-#include "ExampleClass.h"
+#include <Refureku/Refureku.h>
+#include "Example.h"
 
 //...
 
-ExampleClass const instance;
-rfk::Class const& classArchetype = ExampleClass::staticGetArchetype();
+rfk::Class const& c = ExampleClass::staticGetArchetype();
 
-//Get methods and call them
-classArchetype.getMethod("noReturnNoParam")->invoke(&instance);  //Note that we can call non const method on const instance
-classArchetype.getMethod("returnWithParams")->rInvoke<int>(&instance, 21.0f, 21.0f);   //Return 42
+rfk::StaticMethod const* staticMethod = c.getStaticMethod("staticMethod");
 
-//returnNoParam method has a non-const and a const overload with the same parameters
-//If we want to pick the non-const version, we must use the templated getMethod and specify the non-const prototype
-rfk::Method const* f3 = classArchetype.getMethod<int()>("returnNoParam");
-f3->invoke(&instance);  //If you don't care about the return value, you can omit the template argument
-f3->rInvoke<int>(&instance); //Return 43
-
-//To pick the const version, we can either use the templated version with a const prototype...
-classArchetype.getMethod<int() const>("returnNoParam")->rInvoke<int>(&instance);	//Return 42
-
-//... or simply use the EMethodFlags::Const
-classArchetype.getMethod("returnNoParam", rfk::EMethodFlags::Const)->rInvoke<int>(&instance);	//Return 42
-
-//It works exactly the same for static methods, but we don't need to provide an instance
-rfk::StaticMethod const* sf1 = classArchetype.getStaticMethod("staticNoReturnNoParam");
-sf1->invoke();
+rfk::Method const* method1 = c.getMethod<int(int)>("method");
+rfk::Method const* method2 = c.getMethod<int(int) const>("method");
+rfk::Method const* method3 = c.getMethod<int(float)>("method");
 ```
+
+### invoke / checkedInvoke / rInvoke / checkedRInvoke
+Those 4 methods work exactly like [rfk::Function::invoke](https://github.com/jsoysouvanh/Refureku/wiki/Functions#invoke), [rfk::Function::checkedInvoke](https://github.com/jsoysouvanh/Refureku/wiki/Functions#checkedinvoke), [rfk::Function::rInvoke](https://github.com/jsoysouvanh/Refureku/wiki/Functions#rinvoke) and [rfk::Function::checkedRInvoke](https://github.com/jsoysouvanh/Refureku/wiki/Functions#checkedrinvoke) respectively.  
+The only difference is that rfk::Method needs an instance of the class to call the method.
+
+```cpp
+staticMethod->invoke();
+
+ExampleClass instance;
+
+method1->checkedInvoke(&instance, 1);
+method2->rInvoke<int>(&instance, 2);
+method3->checkedRInvoke<int>(&instance, 3.0f);
+```
+
+### isConst
+### isFinal
+### isInline
+### isOverride
+### isPureVirtual
+### isStatic
+### isVirtual
