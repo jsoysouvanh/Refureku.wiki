@@ -85,7 +85,7 @@ delete instance;
 ```
 
 ## Available information
-In rfk::Struct and rfk::Class, you have access to the following fields:
+In rfk::Struct and rfk::Class, you have access to the following fields (among others):
 - id: unique id of the entity
 - name: name of the struct/class
 - memorySize: size in bytes of an instance of this struct/class
@@ -162,7 +162,7 @@ rfk::Struct const* snested = s.getNestedStruct("NestedStruct", rfk::EAccessSpeci
 ```
 
 ### getField / getFields / getStaticField / getStaticFields
-Retrieve a field from the struct/class. You can optionally narrow the research with 2nd and 3rd arguments:
+Retrieve a reflected field from the struct/class. You can optionally narrow the research with 2nd and 3rd arguments:
 ```cpp
 rfk::Field const* baseField = s.getField("baseField", rfk::EFieldFlags::Protected, true); //3rd argument -> consider inherited fields
 rfk::StaticField const* staticField = s.getStaticField("staticField"); //default value for 2nd argument matches everything
@@ -170,7 +170,7 @@ rfk::StaticField const* staticField = s.getStaticField("staticField"); //default
 Head to the [[Fields]] section for rfk::Field rfk::StaticField usage explanation.
 
 ### getMethod / getMethods / getStaticMethod / getStaticMethods
-Retrieve a method from the struct/class. You can optionally narrow the research with 2nd and 3rd arguments:
+Retrieve a reflected method from the struct/class. You can optionally narrow the research with 2nd and 3rd arguments:
 ```cpp
 rfk::StaticMethod const* baseStaticMethod = s.getStaticMethod("baseStaticMethod", rfk::EMethodFlags::Default, true);
 
