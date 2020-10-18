@@ -69,6 +69,9 @@ File_GENERATED
 //...
 
 rfk::Namespace const* n = rfk::Database::getNamespace("ExampleNamespace");
+
+//Can chain :: to find a nested namespace in a single call
+rfk::Namespace const* n2 = rfk::Database::getNamespace("ExampleNamespace::NestedNamespace");
 ```
 
 ## Available information
