@@ -109,7 +109,7 @@ i->getData<int>(); //42
 ```
 
 ### getAccess
-Retrieve the access specifier of this field where it was declared.
+Retrieve the access specifier of this field in the struct/class it was declared in.
 
 ```cpp
 i->getAccess() == rfk::EAccessSpecifier::Private; //true
