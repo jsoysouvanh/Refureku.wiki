@@ -3,7 +3,7 @@
 - Framework Overview
   - [[Entity]]
   - [[Archetype]]
-    - [Struct & Classe](Struct-&-Class)
+    - [Struct & Class](Struct-&-Class)
     - [Enum](Enum-&-EnumValue)
   - [[Variable]]
   - [[Field]]
