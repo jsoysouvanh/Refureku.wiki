@@ -139,6 +139,7 @@ namespace rfk
     }
 }
 
+//Register the Enum to the database
 //Wrap this in a namespace or a class if you don't want to pollute the global scope
-inline rfk::ArchetypeRegisterer NonReflectedEnumRegisterer = rfk::getEnum<ThirdPartyEnum>();
+inline rfk::ArchetypeRegisterer thirdPartyEnumRegisterer = rfk::getEnum<ThirdPartyEnum>();
 ```
