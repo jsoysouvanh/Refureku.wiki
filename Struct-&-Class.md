@@ -86,8 +86,7 @@ delete instance;
 
 ## Available information
 In rfk::Struct and rfk::Class, you have access to the following fields (among others):
-- all [rfk::Entity fields](https://github.com/jsoysouvanh/Refureku/wiki/Entity#available-information)
-- memorySize: size in bytes of an instance of this struct/class
+- all [rfk::Archetype fields](https://github.com/jsoysouvanh/Refureku/wiki/Archetype#available-information)
 - directParents: all reflected types this struct/class directly inherits from
 - children: all structs/classes which inherit directly or indirectly from this struct/class
 - fields: all fields contained in this struct/class, including inherited fields (even private ones)
