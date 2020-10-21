@@ -1,14 +1,14 @@
 [[Home]]
 - [[Reflect entities]]
 - Framework Overview
-  - [[Entities]]
+  - [[Entity]]
   - [[Archetype]]
-    - [Structs & Classes](Structs-&-Classes)
-    - [Enums](Enums-&-Enum-values)
-  - [[Variables]]
-  - [[Fields]]
-  - [[Functions]]
-  - [[Methods]]
-  - [[Namespaces]]
+    - [Struct & Classe](Struct-&-Class)
+    - [Enum](Enum-&-EnumValue)
+  - [[Variable]]
+  - [[Field]]
+  - [[Function]]
+  - [[Method]]
+  - [[Namespace]]
 - [[Properties]]
 - [[Customization]]
