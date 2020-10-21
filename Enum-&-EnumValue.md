@@ -41,10 +41,8 @@ rfk::Enum const* e = rfk::Database::getEnum("ExampleEnum");
 
 ## Available information
 In rfk::Enum, you have access to the following fields (among others):
-- id: unique id of this entity
-- name: name of the enum
+- all [rfk::Entity fields](https://github.com/jsoysouvanh/Refureku/wiki/Entity#available-information)
 - memorySize: size in bytes of an instance of this enum
-- properties: all the simple and complex properties attached to the enum
 - underlyingType: the underlying type of the enum
 - values: all values contained in the enum
 
