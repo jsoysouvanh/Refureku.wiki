@@ -47,14 +47,14 @@ rfk::Class const* c = rfk::Database::getClass("ExampleClass");
 ```
 
 #### Method 3 - From an instance of the struct/class
-This works **ONLY IF** this class inherits directly or indirectly from rfk::ReflectedObject, and has the [DynamicGetArchetype property](#dynamicgetarchetype-struct--class):
+To use this method, your struct/class must inherit directly or indirectly from rfk::ReflectedObject:
 ```cpp
 //Example.h
 #pragma once
 
 #include "Generated/Example.rfk.h"
 
-struct RFKStruct(DynamicGetArchetype) ExampleStruct : public rfk::ReflectedObject
+struct RFKStruct() ExampleStruct : public rfk::ReflectedObject
 {
     ExampleStruct_GENERATED
 };
