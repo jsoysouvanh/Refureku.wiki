@@ -19,7 +19,7 @@ File_GENERATED
 ```
 
 ## Retrieve enums and enum values metadata
-#### Method 1 - From the enum type
+### Method 1 - From the enum type
 ```cpp
 #include "Example.h"
 
@@ -29,7 +29,7 @@ File_GENERATED
 rfk::Enum const* e = rfk::getEnum<ExampleEnum>();
 ```
 
-#### Method 2 - From the enum name
+### Method 2 - From the enum name
 ```cpp
 #include <Refureku/Refureku.h>
 //Don't need to include Example.h, however Example.h must be included somewhere in the program
