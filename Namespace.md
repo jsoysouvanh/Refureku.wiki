@@ -76,9 +76,7 @@ rfk::Namespace const* n2 = rfk::Database::getNamespace("ExampleNamespace::Nested
 
 ## Available information
 In rfk::Namespace, you have access to the following fields (among others):
-- id: unique id of the entity
-- name: name of the namespace
-- properties: all the simple and complex properties attached to the namespace
+- all [rfk::Entity fields](https://github.com/jsoysouvanh/Refureku/wiki/Entity#available-information)
 - namespaces: collection containing all namespaces nested in the namespace
 - archetypes: collection containing all structs, classes and enums nested in the namespace
 - variables: collection containing all variables nested in the namespace
