@@ -32,9 +32,7 @@ This is explained in [this section](https://github.com/jsoysouvanh/Refureku/wiki
 
 ## Available information
 In rfk::Field and rfk::StaticField, you have access to the following fields (among others):
-- id: unique id of this entity
-- name: name of the variable
-- properties: all simple and complex properties attached to the field
+- all [rfk::Entity fields](https://github.com/jsoysouvanh/Refureku/wiki/Entity#available-information)
 - type: struct containing information about the type of the field (including its archetype)
 - memoryOffset (Field only): Offset in bytes of this field in the struct/class
 
