@@ -143,3 +143,4 @@ namespace rfk
 //Wrap this in a namespace or a class if you don't want to pollute the global scope
 inline rfk::ArchetypeRegisterer thirdPartyEnumRegisterer = rfk::getEnum<ThirdPartyEnum>();
 ```
+Don't forget to include that file in at least one of the source files of your project.
