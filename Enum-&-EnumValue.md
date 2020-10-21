@@ -98,3 +98,47 @@ switch (ev->as<ExampleEnum>())
     //...
 }
 ```
+
+## Create and register metadata for a non-reflected enum
+This could be useful if you want to reflect enums from third-party libraries for example.
+```cpp
+//ThirdPartEnum.h
+#pragma once
+
+enum class ThirdPartyEnum : uint16_t
+{
+    Value1 = 0,
+    Value2 = 2
+};
+```
+```cpp
+#pragma once
+
+#include <Refureku/Refureku.h>
+#include "ThirdPartyEnum.h"
+
+//Note that it must be located in the rfk namespace
+namespace rfk
+{
+    template <>
+    inline rfk::Enum const* getEnum<ThirdPartyEnum>() noexcept
+    {
+        static bool      initialized = false;
+        static rfk::Enum type("ThirdPartyEnum", std::hash<std::string>()("ThirdPartyEnum"), sizeof(ThirdPartyEnum), rfk::Type::getType<uint16_t>());
+
+        if (!initialized)
+        {
+            initialized = true;
+            type.values.reserve(2);
+
+            const_cast<rfk::EnumValue&>(*type.values.emplace("Value1", std::hash<std::string>()("ThirdPartyEnum@Value1"), 0u).first).outerEntity = &type;
+            const_cast<rfk::EnumValue&>(*type.values.emplace("Value2", std::hash<std::string>()("ThirdPartyEnum@Value2"), 2u).first).outerEntity = &type;
+        }
+
+        return &type;
+    }
+}
+
+//Wrap this in a namespace or a class if you don't want to pollute the global scope
+inline rfk::ArchetypeRegisterer NonReflectedEnumRegisterer = rfk::getEnum<ThirdPartyEnum>();
+```
