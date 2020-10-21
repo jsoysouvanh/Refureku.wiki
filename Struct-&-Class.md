@@ -204,13 +204,13 @@ s.inheritsFrom(s); //false
 This could be useful when you want to reflect types from third-party libraries for example. One drawback however is that you won't be able to reflect fields or private stuff. It is theoretically possible to reflect fields manually, but it would mean rewriting the whole generated code manually, which is not realistic.  
 To reflect an existing class with methods, just inherit and/or wrap the class, like in the following example:
 ```cpp
-//String.h
+//CustomString.h
 #pragma once
 
 #include <string>
 /* #include <Refureku/Object.h> */
 
-#include "Generated/String.rfk.h"
+#include "Generated/CustomString.rfk.h"
 
 // You can even inherit from rfk::Object to have access to the virtual getArchetype method
 class RFKClass() String : protected std::string /*, public rfk::Object */
