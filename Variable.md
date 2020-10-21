@@ -38,9 +38,7 @@ rfk::Variable const* normalVar = rfk::Database::getVariable("normalVariable");
 
 ## Available information
 In rfk::Variable, you have access to the following fields (among others):
-- id: unique id of this entity
-- name: name of the variable
-- properties: all simple and complex properties attached to the variable
+- all [rfk::Entity fields](https://github.com/jsoysouvanh/Refureku/wiki/Entity#available-information)
 - address: address of the variable in memory
 - type: struct containing information about the type of the variable (including its archetype)
 
