@@ -30,9 +30,7 @@ rfk::Function const* f = rfk::Database::getFunction("freeFunction");
 
 ## Available information
 In rfk::Function, you have access to the following fields (among others):
-- id: unique id of this entity
-- name: name of the function
-- properties: all simple and complex properties attached to the function
+- all [rfk::Entity fields](https://github.com/jsoysouvanh/Refureku/wiki/Entity#available-information)
 - returnType: info on the type returned by the function
 - parameters: info on the parameters of the function (name and type)
 
