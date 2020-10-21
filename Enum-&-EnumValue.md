@@ -102,7 +102,7 @@ switch (ev->as<ExampleEnum>())
 ## Create and register metadata for a non-reflected enum
 This could be useful if you want to reflect enums from third-party libraries for example.
 ```cpp
-//ThirdPartEnum.h
+//ThirdPartyEnum.h
 #pragma once
 
 enum class ThirdPartyEnum : uint16_t
@@ -112,6 +112,7 @@ enum class ThirdPartyEnum : uint16_t
 };
 ```
 ```cpp
+//ThirdPartyEnumReflection.h
 #pragma once
 
 #include <Refureku/Refureku.h>
@@ -121,26 +122,32 @@ enum class ThirdPartyEnum : uint16_t
 namespace rfk
 {
     template <>
-    inline rfk::Enum const* getEnum<ThirdPartyEnum>() noexcept
-    {
-        static bool      initialized = false;
-        static rfk::Enum type("ThirdPartyEnum", std::hash<std::string>()("ThirdPartyEnum"), sizeof(ThirdPartyEnum), rfk::Type::getType<uint16_t>());
-
-        if (!initialized)
-        {
-            initialized = true;
-            type.values.reserve(2);
-
-            const_cast<rfk::EnumValue&>(*type.values.emplace("Value1", std::hash<std::string>()("ThirdPartyEnum@Value1"), 0u).first).outerEntity = &type;
-            const_cast<rfk::EnumValue&>(*type.values.emplace("Value2", std::hash<std::string>()("ThirdPartyEnum@Value2"), 2u).first).outerEntity = &type;
-        }
-
-        return &type;
-    }
+    inline rfk::Enum const* getEnum<ThirdPartyEnum>() noexcept;
 }
-
-//Register the Enum to the database
-//Wrap this in a namespace or a class if you don't want to pollute the global scope
-inline rfk::ArchetypeRegisterer thirdPartyEnumRegisterer = rfk::getEnum<ThirdPartyEnum>();
 ```
-Don't forget to include that file in at least one of the source files of your project.
+```cpp
+//ThirdPartyEnumReflection.cpp
+#include "ThirdPartyEnumReflection.h"
+
+//Register the enum to the database
+rfk::ArchetypeRegisterer NonReflectedEnumRegisterer = rfk::getEnum<ThirdPartyEnum>();
+
+template <>
+rfk::Enum const* rfk::getEnum<ThirdPartyEnum>() noexcept
+{
+    static bool      initialized = false;
+    static rfk::Enum type("ThirdPartyEnum", std::hash<std::string>()("ThirdPartyEnum"), sizeof(ThirdPartyEnum), rfk::Type::getType<uint16_t>());
+
+    if (!initialized)
+    {
+        initialized = true;
+
+        //unordered_multiset elements are const to prevent hash modification when modifying an element
+        //Modifying the outerEntity doesn't impact the hash so we can safely const_cast and modify it without breaking the container
+        const_cast<rfk::EnumValue&>(*type.values.emplace("Value1", std::hash<std::string>()("ThirdPartyEnum@Value1"), 0u).first).outerEntity = &type;
+        const_cast<rfk::EnumValue&>(*type.values.emplace("Value2", std::hash<std::string>()("ThirdPartyEnum@Value2"), 2u).first).outerEntity = &type;
+    }
+
+    return &type;
+}
+```
