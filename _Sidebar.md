@@ -1,7 +1,8 @@
 [[Home]]
 - [[Reflect entities]]
 - Framework Overview
-  - Archetype
+  - [[Entities]]
+  - [[Archetype]]
     - [Structs & Classes](Structs-&-Classes)
     - [Enums](Enums-&-Enum-values)
   - [[Variables]]
