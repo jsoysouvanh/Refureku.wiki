@@ -33,9 +33,7 @@ This is explained in [this section](https://github.com/jsoysouvanh/Refureku/wiki
 
 ## Available information
 in rfk::Method and rfk::StaticMethod, you have access to the following fields (among others):
-- id: unique id of this entity
-- name: name of the method
-- properties: all simple and complex properties attached to the method
+- all [rfk::Entity fields](https://github.com/jsoysouvanh/Refureku/wiki/Entity#available-information)
 - returnType: info on the type returned by the method
 - parameters: info on the parameters of the method (name and type)
 
