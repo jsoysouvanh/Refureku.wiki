@@ -25,7 +25,7 @@ File_GENERATED
 
 ## Retrieve structs/classes metadata
 
-#### Method 1 - From the concrete struct/class type
+### Method 1 - From the concrete struct/class type
 ```cpp
 #include "Example.h"
 
@@ -35,7 +35,7 @@ rfk::Struct const& s = ExampleStruct::staticGetArchetype();
 rfk::Class const& c = ExampleClass::staticGetArchetype();
 ```
 
-#### Method 2 - From the struct/class name:
+### Method 2 - From the struct/class name
 ```cpp
 #include <Refureku/Refureku.h>
 //Don't need to include Example.h, however Example.h must be included somewhere in the program
@@ -46,7 +46,7 @@ rfk::Struct const* s = rfk::Database::getStruct("ExampleStruct");
 rfk::Class const* c = rfk::Database::getClass("ExampleClass");
 ```
 
-#### Method 3 - From an instance of the struct/class
+### Method 3 - From an instance of the struct/class
 To use this method, your struct/class must inherit directly or indirectly from rfk::ReflectedObject:
 ```cpp
 //Example.h
