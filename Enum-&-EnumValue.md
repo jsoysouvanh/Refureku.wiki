@@ -151,3 +151,5 @@ rfk::Enum const* rfk::getEnum<ThirdPartyEnum>() noexcept
     return &type;
 }
 ```
+
+Whenever you want to use the getEnum\<ThirdPartyEnum\>() method, you must include "ThirdPartyEnumReflection.h" instead of "ThirdPartyEnum.h" to have the correct template specialization. If you don't do that, the base implementation will be used and nullptr will be returned.
