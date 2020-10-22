@@ -60,7 +60,7 @@ if (rfk::ComplexProperty const* complexProp = classArchetype.properties.getCompl
 It can be really useful when you want to adapt behaviors depending on specific properties (for a game engine editor for example).
 
 ## Builtin Properties
-- [Kodgen Properties](https://github.com/jsoysouvanh/Kodgen#builtin-properties)
+- [ParseAllNested](https://github.com/jsoysouvanh/Kodgen#parseallnested)
 - [CustomInstantiator](#custominstantiator-method)
 
 ### CustomInstantiator (Method)
