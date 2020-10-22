@@ -1,5 +1,5 @@
 ## Overview
-Entity is the base class that holds metadata about parts of your C++ code. Most of the framework classes inherit from the Entity class. Here is an overview of the inheritance relations between Refureku classes:
+Entity is the base class that holds metadata about parts of your C++ code. Most of the framework classes inherit from the Entity class. Here is an overview of the inheritance tree:
 - [Entity](#)
   - [Archetype](https://github.com/jsoysouvanh/Refureku/wiki/Archetype)
     - [Struct](https://github.com/jsoysouvanh/Refureku/wiki/Struct-&-Class)
