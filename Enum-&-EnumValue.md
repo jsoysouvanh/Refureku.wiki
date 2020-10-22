@@ -122,7 +122,7 @@ enum class ThirdPartyEnum : uint16_t
 namespace rfk
 {
     template <>
-    inline rfk::Enum const* getEnum<ThirdPartyEnum>() noexcept;
+    rfk::Enum const* getEnum<ThirdPartyEnum>() noexcept;
 }
 ```
 ```cpp
