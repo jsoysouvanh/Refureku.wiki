@@ -1,6 +1,6 @@
 ## Reflect enums
 
-When an enum is reflected, its values will automatically be reflected too, but it is still possible to add [properties](#properties) to them.
+When an enum is reflected, its values will automatically be reflected too, but it is still possible to add [[properties]] to them.
 
 ```cpp
 //Example.h
