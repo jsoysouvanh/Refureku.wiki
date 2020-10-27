@@ -170,7 +170,7 @@ Retrieve a reflected field from the struct/class. You can optionally narrow the 
 rfk::Field const* baseField = s.getField("baseField", rfk::EFieldFlags::Protected, true); //3rd argument -> consider inherited fields
 rfk::StaticField const* staticField = s.getStaticField("staticField"); //default value for 2nd argument matches everything
 ```
-Head to the [[Fields]] section for rfk::Field rfk::StaticField usage explanation.
+Head to the [[Field]] section for rfk::Field rfk::StaticField usage explanation.
 
 ### getMethod / getMethods / getStaticMethod / getStaticMethods
 Retrieve a reflected method from the struct/class. You can optionally narrow the research with 2nd and 3rd arguments:
@@ -182,7 +182,7 @@ rfk::Method const* method1 = s.getMethod<void(int)>("method");
 rfk::Method const* method2 = s.getMethod<void(int) const>("method");
 rfk::Method const* method3 = s.getMethod<void(float)>("method");
 ```
-Head to the [[Methods]] section for rfk::Method and rfk::StaticMethod usage explanation.
+Head to the [[Method]] section for rfk::Method and rfk::StaticMethod usage explanation.
 
 ### makeInstance
 Create an instance of the struct/class:
