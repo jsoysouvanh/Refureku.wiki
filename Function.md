@@ -108,7 +108,7 @@ catch (rfk::ArgTypeMismatch const& e)
 
 ### rInvoke
 Invoke the function with the provided arguments, and retrieve the return value.  
-The same checks as the [invoke method](https://github.com/jsoysouvanh/Refureku/wiki/Functions#invoke) are performed.
+The same checks as the [invoke method](https://github.com/jsoysouvanh/Refureku/wiki/Function#invoke) are performed.
 ```cpp
 try
 {
@@ -129,7 +129,7 @@ catch (rfk::ArgCountMismatch const& e)
 
 ### checkedRInvoke
 Invoke the function with the provided arguments, and retrieve the return value.  
-The same checks as the [checkedInvoke method](https://github.com/jsoysouvanh/Refureku/wiki/Functions#checkedinvoke) are performed.
+The same checks as the [checkedInvoke method](https://github.com/jsoysouvanh/Refureku/wiki/Function#checkedinvoke) are performed.
 ```cpp
 try
 {
