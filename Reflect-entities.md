@@ -21,7 +21,7 @@ enum class RFKEnum() ExampleEnum
 {
 };
 ```
-Some settings also allow to reflect entities without having to bother with these macros. If you set the **FileParserFactory::parsingSettings.shouldParseAllEntities** setting to true, all entities contained in parsed files will be reflected whether they have the macro or not. See also the [ParseAllNested property](https://github.com/jsoysouvanh/Kodgen#parseallnested).
+Some settings also allow to reflect entities without having to bother with these macros. If you set the **FileParserFactory::parsingSettings.shouldParseAllEntities** setting to true, all entities contained in parsed files will be reflected whether they have the macro or not. See also the [ParseAllNested property](https://github.com/jsoysouvanh/Kodgen#parseallnested-namespace--struct--class).
 
 3. 　Write **File_GENERATED** at the end of your file. This macro wraps all reflection registration boilerplate so that the user do not have to care about it.
 
