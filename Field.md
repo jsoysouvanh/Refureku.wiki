@@ -82,7 +82,7 @@ void* iAddr = i->getDataAddress(); //address of i (global)
 ```
 
 ### getData
-StaticField::getData works exactly like [rfk::Variable::getData](https://github.com/jsoysouvanh/Refureku/wiki/Variables#getdata).
+StaticField::getData works exactly like [rfk::Variable::getData](https://github.com/jsoysouvanh/Refureku/wiki/Variable#getdata).
 Field::getData is the same but needs a struct/class instance to get the data from.
 
 ```cpp
@@ -93,7 +93,7 @@ i->getData<int>();
 ```
 
 ### setData
-StaticField::setData works exactly like [rfk::Variable::setData](https://github.com/jsoysouvanh/Refureku/wiki/Variables#setdata).
+StaticField::setData works exactly like [rfk::Variable::setData](https://github.com/jsoysouvanh/Refureku/wiki/Variable#setdata).
 Field::setData is the same but needs a struct/class instance to set the data to.
 
 ```cpp
