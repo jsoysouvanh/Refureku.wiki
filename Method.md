@@ -29,7 +29,7 @@ File_GENERATED
 ```
 
 ## Retrieve methods metadata
-This is explained in [this section](https://github.com/jsoysouvanh/Refureku/wiki/Structs-&-Classes#getmethod--getmethods--getstaticmethod--getstaticmethods).
+This is explained in [this section](https://github.com/jsoysouvanh/Refureku/wiki/Struct-&-Class#getmethod--getmethods--getstaticmethod--getstaticmethods).
 
 ## Available information
 in rfk::Method and rfk::StaticMethod, you have access to the following fields (among others):
