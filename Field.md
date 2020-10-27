@@ -28,7 +28,7 @@ int ExampleClass::i = 0;
 ```
 
 ## Retrieve fields/static fields metadata
-This is explained in [this section](https://github.com/jsoysouvanh/Refureku/wiki/Structs-&-Classes#getfield--getfields--getstaticfield--getstaticfields).
+This is explained in [this section](https://github.com/jsoysouvanh/Refureku/wiki/Struct-&-Class#getfield--getfields--getstaticfield--getstaticfields).
 
 ## Available information
 In rfk::Field and rfk::StaticField, you have access to the following fields (among others):
