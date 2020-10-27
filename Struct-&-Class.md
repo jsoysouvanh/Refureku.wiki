@@ -51,15 +51,17 @@ rfk::Class const* c = rfk::Database::getClass("ExampleClass");
 ```
 
 ### Method 3 - From an instance of the struct/class
-To use this method, your struct/class must inherit directly or indirectly from rfk::ReflectedObject:
+To use this method, your struct/class must inherit directly or indirectly from rfk::Object:
 ```cpp
 //Example.h
 #pragma once
 
 #include "Generated/Example.rfk.h"
 
-struct RFKStruct() ExampleStruct : public rfk::ReflectedObject
+struct RFKStruct() ExampleStruct : public rfk::Object
 {
+    //Struct content goes here
+
     ExampleStruct_GENERATED
 };
 
@@ -74,9 +76,9 @@ FILE_GENERATED
 
 //...
 
-//Create an instance of ExampleStruct somewhere in the program, and store it in a rfk::ReflectedObject*
+//Create an instance of ExampleStruct somewhere in the program, and store it in a rfk::Object*
 rfk::Struct const& s = ExampleStruct::staticGetArchetype();
-rfk::ReflectedObject* instance = s.makeInstance<rfk::ReflectedObject>();
+rfk::Object* instance = s.makeInstance<rfk::Object>();
 
 //...
 
