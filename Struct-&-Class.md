@@ -9,11 +9,15 @@ The Class and Struct classes inherit from Archetype and contain additional data 
 
 struct RFKStruct() ExampleStruct
 {
+    //Struct content goes here
+
     ExampleStruct_GENERATED
 };
 
 class RFKClass() ExampleClass
 {
+    //Class content goes here
+
     ExampleClass_GENERATED
 };
 
