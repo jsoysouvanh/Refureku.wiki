@@ -1,4 +1,3 @@
-## Overview
 Properties are additional data that can be attached to any entity through the reflection macro. [Some properties are native](https://github.com/jsoysouvanh/Refureku/wiki/Builtin-Properties) to Refureku and can be used right away, but it is also possible to [create new properties](https://github.com/jsoysouvanh/Refureku/wiki/Custom-Properties) very easily. Properties can also [generate user-defined code]() in files using them.
 
 ### Retrieve properties from an entity
