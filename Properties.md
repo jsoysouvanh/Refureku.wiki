@@ -32,7 +32,7 @@ ParseAllNested const* prop1 = classArchetype.getProperty<ParseAllNested>();
 
 //Retrieve a property by predicate
 //This retrieves the first property having an int field named i
-rfk::Property const* prop2 = ec.getProperty([](rfk::Property const* p)
+rfk::Property const* prop2 = classArchetype.getProperty([](rfk::Property const* p)
   {
     rfk::Field const* f = p->getArchetype().getField("i");
     return f != nullptr && f->type == rfk::Type::getType<int>();
