@@ -11,4 +11,7 @@
   - [[Method]]
   - [[Namespace]]
 - [[Properties]]
+  - [[Builtin Properties]]
+  - [[Custom Properties]]
+  - [[Generate property specific code]]
 - [[Customization]]
