@@ -1,5 +1,5 @@
 To define a new property, you just need to create a new reflected struct or class and inherit from rfk::Property.
-You can use the [PropertySettings property]() to further define how the new property should be used.
+You can use the [PropertySettings property](https://github.com/jsoysouvanh/Refureku/wiki/Builtin-Properties#propertysettings-property) to further define how the new property should be used.
 
 ```cpp
 //Tooltip.h
