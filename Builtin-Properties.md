@@ -1,4 +1,4 @@
-## Builtin Properties
+
 - [ParseAllNested](https://github.com/jsoysouvanh/Kodgen#parseallnested)
 - [CustomInstantiator](#custominstantiator-method)
 
