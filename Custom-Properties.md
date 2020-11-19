@@ -5,6 +5,8 @@ You can use the [PropertySettings property]() to further define how the new prop
 //Tooltip.h
 #pragma once
 
+#include <utility>  //std::move
+
 //Don't forget this include to be able to use the PropertySettings property
 #include <Refureku/TypeInfo/Properties/PropertySettings.h>
 
