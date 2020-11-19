@@ -1,6 +1,7 @@
 
 - [ParseAllNested](https://github.com/jsoysouvanh/Kodgen#parseallnested-namespace--struct--class)
 - [CustomInstantiator](#custominstantiator-method)
+- [PropertySettings](#propertysettings-property)
 
 ### CustomInstantiator (Method)
 CustomInstantiator is used to provide custom ways of instantiating a struct or class through the rfk::Struct::makeInstance method. By default, we can only call this method without parameters (it will call the default constructor if it is not deleted, otherwise the method will return nullptr). Using the CustomInstantiator property, we can write the following:
