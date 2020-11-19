@@ -57,3 +57,14 @@ delete instance2;
 A CustomInstantiator tagged method **MUST** be static and return a pointer to the outer class. If the method doesn't fulfill those requirements, the compilation will fail with an explicit error message.
 
 Using the CustomInstantiator property on a parameterless method will override the default instantiator of the class.
+
+### PropertySettings (Property)
+PropertySettings allows to define how a property should be used. It can only be attached to a property declaration (struct or class), inheriting from rfk::Property. It takes 3 parameters (the 2nd and 3rd ones being optional):
+1. targetEntityKind: The kind of entities the property can be attached to. Use the | operator to make a mask of all entities the property can be attached to.
+2. allowMultiple: Is this property allowed to be attached multiple times to the same entity?
+3. This argument is only relevant if targetEntityKind contains at least one of Struct, Class and Method. When set to true, this property will be inherited by structs/classes inheriting from any struct/class using this property. It works the same for methods override. Let's clarify with a concrete example:
+
+```cpp
+//ExampleProperty.h
+#include 
+```
