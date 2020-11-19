@@ -1,5 +1,5 @@
 
-- [ParseAllNested](https://github.com/jsoysouvanh/Kodgen#parseallnested)
+- [ParseAllNested](https://github.com/jsoysouvanh/Kodgen#parseallnested-namespace--struct--class)
 - [CustomInstantiator](#custominstantiator-method)
 
 ### CustomInstantiator (Method)
@@ -54,4 +54,6 @@ delete instance1;
 delete instance2;
 ```
 
->**Note:** A CustomInstantiator tagged method **MUST** be static and return a pointer to the outer class. If the method doesn't fulfill those requirements, the compilation will fail with an explicit error message.
+A CustomInstantiator tagged method **MUST** be static and return a pointer to the outer class. If the method doesn't fulfill those requirements, the compilation will fail with an explicit error message.
+
+Using the CustomInstantiator property on a parameterless method will override the default instantiator of the class.
