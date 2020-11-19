@@ -77,7 +77,7 @@ class RFKClass() ExampleClass
 {
     protected:
         RFKMethod(CustomInstantiator)
-        static void* customInstantiateMethod(int i, float f)
+        static ExampleClass* customInstantiateMethod(int i, float f)
         {
             std::cout << "Use customInstantiateMethod(int i, float f)" << std::endl;
 
@@ -115,4 +115,4 @@ delete instance1;
 delete instance2;
 ```
 
->**Note:** A CustomInstantiator tagged method **MUST** be static and return void*. If the method doesn't fulfill those requirements, an error will be thrown by the parser/generator.
+>**Note:** A CustomInstantiator tagged method **MUST** be static and return a pointer to the outer class. If the method doesn't fulfill those requirements, the compilation will fail with an explicit error message.
