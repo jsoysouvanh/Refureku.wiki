@@ -3,7 +3,7 @@ For example, imagine you want to make a Slider property that can only be used on
 
 **Before we actually write anything, it would be a good idea to read the [Kodgen README](https://github.com/jsoysouvanh/Kodgen) to better understand what we are going to use in the following steps.**
 
-1. First of all, [create a custom property](https://github.com/jsoysouvanh/Refureku/wiki/Custom-Properties) in your program. I'll make the full example with the Slider property stated above.
+1. First of all, [create a custom property](https://github.com/jsoysouvanh/Refureku/wiki/Custom-Properties) in your program. Let's go through the full example with the Slider property stated above.
 ```cpp
 //Slider.h
 #pragma once
