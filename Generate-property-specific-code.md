@@ -34,10 +34,10 @@ File_GENERATED
 //SliderPropertyRule.h
 #pragma once
 
-//If your property has 0 constructor taking arguments, include <Kodgen/Properties/DefaultSimplePropertyRule.h> instead
+//If your property hasn't any constructor taking parameters, include <Kodgen/Properties/DefaultSimplePropertyRule.h> instead
 #include <Kodgen/Properties/DefaultComplexPropertyRule.h>
 
-//If your property has 0 constructor taking arguments, inherit from DefaultSimplePropertyRule instead
+//If your property hasn't any constructor taking parameters, inherit from DefaultSimplePropertyRule instead
 class SliderPropertyRule : public kodgen::DefaultComplexPropertyRule
 {
     public:
@@ -47,7 +47,7 @@ class SliderPropertyRule : public kodgen::DefaultComplexPropertyRule
 };
 ```
 
-3. In the constructor definition, we just have to call the parent constructor with our property name (Slider in the example), and the entity target.
+3. In the constructor definition, we just have to call the parent constructor with our property class name (wrote at step 1), and the targeted entities.
 ```cpp
 //SliderPropertyRule.cpp
 #include "SliderPropertyRule.h"
@@ -60,7 +60,7 @@ Doing so, whenever the parser goes through a property named Slider attached to a
 
 4. Let's now implement the generateCode method to... generate code! The method takes 3 parameters:
     - entity: The entity the property is attached to in the parsed code.
-    - property: The property detected by the property rule. In our case, the it is the slider property;
+    - property: The property detected by the property rule. In our case, it is the slider property;
     - userData: Pointer to a rfk::PropertyCodeGenData provided by Refureku to determine where in the generated file the code will be inserted;
 The string returned by the method is the generated code that will be inserted in the file.
 
@@ -143,7 +143,7 @@ std::string generateCode(kodgen::EntityInfo const& entity, kodgen::Property cons
     else if (data->getCodeGenLocation() == rfk::ECodeGenLocation::PrePropertyAdd ||
              data->getCodeGenLocation() == rfk::ECodeGenLocation::PostPropertyAdd)
     {
-        PropertyCodeGenPropertyAddData* concreteData = reinterpret_cast<PropertyCodeGenPropertyAddData*>(userData);
+        rfk::PropertyCodeGenPropertyAddData* concreteData = reinterpret_cast<rfk::PropertyCodeGenPropertyAddData*>(userData);
         
         //We could imagine that when we add our property, we automatically add another dependent property to the entity
         generatedCode += "static DependentPropertyType p;"; //declare the property
