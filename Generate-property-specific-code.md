@@ -109,7 +109,7 @@ class YourFileParserFactory : public rfk::FileParserFactory<rfk::FileParser>
 ```
 
 ## To go further
-With a simple example like the Slider one, it is hard to demonstrate all the possibilities the generateCode method can offer. In this section, we will uncover in more detail the information we have to generate code.
+With a simple example like the Slider one, it is hard to demonstrate all the possibilities the properties code generation system can offer. In this section, we will uncover in more detail the information we have to generate code.
 
 First, we overrided the following method in the example:
 ```cpp
