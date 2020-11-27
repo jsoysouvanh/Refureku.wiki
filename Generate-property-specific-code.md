@@ -120,7 +120,7 @@ std::string generatePrePropertyAddCode(kodgen::EntityInfo const& entity,
 
 There are actually 4 more overridable methods that generate and inject code at different places in the generated file:
 ```cpp
-//Code is injected at the generated file include line
+//Code is injected at the generated file include line (#include "File.rfk.h")
 std::string generateFileHeaderCode(kodgen::EntityInfo const& entity,
                                    kodgen::ComplexProperty const& property,
                                    rfk::PropertyCodeGenFileHeaderData& data) const noexcept override;
