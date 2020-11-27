@@ -65,7 +65,7 @@ Doing so, whenever the parser goes through a property named Slider attached to a
     - entity: The entity the property is attached to in the parsed code.
     - property: The property detected by the property rule. In our case, it is the slider property;
     - data: Data related to the generation context;
-The string returned by the method is the generated code that will be inserted just before the property is added to the entity. Other overridable methods exist to generate code at different locations in the generated file. (TODO: link to next part)
+The string returned by the method is the generated code that will be inserted just before the property is added to the entity. [Other overridable methods exist to generate code](#to-go-further) at different locations in the generated file.
 
 ```cpp
 //SliderPropertyRule.cpp
@@ -108,28 +108,35 @@ class YourFileParserFactory : public rfk::FileParserFactory<rfk::FileParser>
 };
 ```
 
-## More about the generateCode method
+## To go further
 With a simple example like the Slider one, it is hard to demonstrate all the possibilities the generateCode method can offer. In this section, we will uncover in more detail the information we have to generate code.
 
 First, we overrided the following method in the example:
 ```cpp
-std::string generatePrePropertyAddCode(kodgen::EntityInfo const& entity, kodgen::ComplexProperty const& property, rfk::PropertyCodeGenPropertyAddData& data) const noexcept override;
+std::string generatePrePropertyAddCode(kodgen::EntityInfo const& entity,
+                                       kodgen::ComplexProperty const& property,
+                                       rfk::PropertyCodeGenPropertyAddData& data) const noexcept override;
 ```
 
-There are actually 4 more overridable methods that generate and insert code in different locations:
+There are actually 4 more overridable methods that generate and inject code at different places in the generated file:
 ```cpp
+//Code is injected at the generated file include line
 std::string generateFileHeaderCode(kodgen::EntityInfo const& entity,
                                    kodgen::ComplexProperty const& property,
                                    rfk::PropertyCodeGenFileHeaderData& data) const noexcept override;
 
+//Code is injected just after the property has been added to an entity.
+//It is possible to generate code for the entity and/or the property in the target program
 std::string generatePostPropertyAddCode(kodgen::EntityInfo const& entity,
                                         kodgen::ComplexProperty const& property,
                                         rfk::PropertyCodeGenPropertyAddData& data) const noexcept override;
 
+//Code is injected in the [ClassName]_GENERATED macro
 std::string generateClassFooterCode(kodgen::EntityInfo const& entity,
                                     kodgen::ComplexProperty const& property,
                                     rfk::PropertyCodeGenClassFooterData& data) const noexcept override;
 
+//Code is injected in the File_GENERATED macro
 std::string generateFileFooterCode(kodgen::EntityInfo const& entity,
                                    kodgen::ComplexProperty const& property,
                                    rfk::PropertyCodeGenFileFooterData& data) const noexcept override;
