@@ -72,7 +72,7 @@ The string returned by the method is the generated code that will be inserted ju
 //SliderPropertyRule.cpp
 #include <Kodgen/InfoStructures/VariableInfo.h>
 
-std::string generatePrePropertyAddCode(kodgen::EntityInfo const& entity, kodgen::ComplexProperty const& property, rfk::PropertyCodeGenPropertyAddData& data) const noexcept
+std::string SliderPropertyRule::generatePrePropertyAddCode(kodgen::EntityInfo const& entity, kodgen::ComplexProperty const& property, rfk::PropertyCodeGenPropertyAddData& data) const noexcept
 {
     //For the slider, we want to check that the entity type is a float at compile-time, so we will use a static_assert, which can be used pretty much anywhere
     //We know that the entity is a field or a variable, so we can cast the entity parameter to the concrete type and get info from it
