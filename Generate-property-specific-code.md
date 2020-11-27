@@ -133,6 +133,7 @@ std::string generatePostPropertyAddCode(kodgen::EntityInfo const& entity,
                                         rfk::PropertyCodeGenPropertyAddData& data) const noexcept override;
 
 //Code is injected in the [ClassName]_GENERATED macro
+//Only called when the entity is a struct, class, field or method
 std::string generateClassFooterCode(kodgen::EntityInfo const& entity,
                                     kodgen::ComplexProperty const& property,
                                     rfk::PropertyCodeGenClassFooterData& data) const noexcept override;
