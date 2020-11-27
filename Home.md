@@ -6,4 +6,4 @@ It is separated into 2 distinct parts:
 - The metadata parser and generator, which parses C++ source code and generates metadata that will be injected back into source code using macros. This tool can either be built as a standalone executable or embedded in a program (for example a game engine) depending on your needs.
 - The actual library which contains the framework classes to access and manipulate reflected data at runtime.
 
-Special thanks to [Clément Fazilleau](https://github.com/cfazilleau) for his help to make this wiki alive!
+Special thanks to [Clément Fazilleau](https://github.com/cfazilleau) and [Maxime Rouffet](https://github.com/mrouffet) for their precious feedbacks.
