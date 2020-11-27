@@ -65,6 +65,7 @@ Doing so, whenever the parser goes through a property named Slider attached to a
     - entity: The entity the property is attached to in the parsed code.
     - property: The property detected by the property rule. In our case, it is the slider property;
     - data: Data related to the generation context;  
+
 The string returned by the method is the generated code that will be inserted just before the property is added to the entity. [Other overridable methods exist to generate code](#to-go-further) at different locations in the generated file.
 
 ```cpp
