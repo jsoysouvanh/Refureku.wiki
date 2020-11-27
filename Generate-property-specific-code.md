@@ -158,9 +158,3 @@ It is indeed possible to cast the entity to a more concrete type depending on th
 - Function -> cast to kodgen::FunctionInfo const& (Kodgen/InfoStructures/FunctionInfo.h)
 - Method -> cast to kodgen::MethodInfo const& (Kodgen/InfoStructures/MethodInfo.h)
 - Namespace -> cast to kodgen::NamespaceInfo const& (Kodgen/InfoStructures/NamespaceInfo.h)
-
-The property parameter works the same and can be cast to:
-- kodgen::SimpleProperty const& (Kodgen/Properties/SimpleProperty.h)
-- kodgen::ComplexProperty const& (Kodgen/Properties/ComplexProperty.h)
-
-It is especially interesting in the case of complex properties as we can generate code based on the arguments of the property, by iterating over the ComplexProperty::subProperties vector.
