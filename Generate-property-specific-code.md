@@ -1,7 +1,7 @@
 By extending the code generator, user-defined properties have the possibility to generate and inject code into the target program.  
-For example, imagine you want to make a Slider property that can only be used on floats. Thanks to property code generation, we would generate a compile-time check to make sure any field having this property is indeed a float. Let's see in a few steps how it works and how we can use it.  
+For example, imagine you want to make a Slider property that can only be used on floats. Thanks to property code generation, we would generate a compile-time check to make sure any field having this property is indeed a float, and generate an explicit error message otherwise. Let's see in a few steps how it works and how we can use it.  
 
-**Before we actually write anything, it would be a good idea to read the [Kodgen README](https://github.com/jsoysouvanh/Kodgen) to better understand what we are going to use in the following steps.**
+**Before we actually write anything, it is recommended to read the [Kodgen README](https://github.com/jsoysouvanh/Kodgen) to better understand what we are going to use in the following steps.**
 
 1. First of all, [create a custom property](https://github.com/jsoysouvanh/Refureku/wiki/Custom-Properties) in your program. Let's go through the full example with the Slider property stated above.
 ```cpp
@@ -34,16 +34,19 @@ File_GENERATED
 //SliderPropertyRule.h
 #pragma once
 
-//If your property hasn't any constructor taking parameters, include <Kodgen/Properties/DefaultSimplePropertyRule.h> instead
-#include <Kodgen/Properties/DefaultComplexPropertyRule.h>
+//If your property hasn't any constructor taking parameters, include <RefurekuGenerator/Properties/DefaultSimplePropertyRule.h> instead
+#include <RefurekuGenerator/Properties/DefaultComplexPropertyRule.h>
 
 //If your property hasn't any constructor taking parameters, inherit from DefaultSimplePropertyRule instead
-class SliderPropertyRule : public kodgen::DefaultComplexPropertyRule
+class SliderPropertyRule : public rfk::DefaultComplexPropertyRule
 {
+    protected:
+        std::string generatePrePropertyAddCode(kodgen::EntityInfo const& entity,
+                                               kodgen::ComplexProperty const& property,
+                                               rfk::PropertyCodeGenPropertyAddData& data) const noexcept override;
+
     public:
         SliderPropertyRule() noexcept;
-
-        virtual std::string generateCode(kodgen::EntityInfo const& entity, kodgen::Property const& property, void* userData) const noexcept override;
 };
 ```
 
@@ -53,40 +56,29 @@ class SliderPropertyRule : public kodgen::DefaultComplexPropertyRule
 #include "SliderPropertyRule.h"
 
 SliderPropertyRule::SliderPropertyRule() noexcept:
-    kodgen::DefaultComplexPropertyRule("Slider", kodgen::EEntityType::Field | kodgen::EEntityType::Variable)
+    rfk::DefaultComplexPropertyRule("Slider", kodgen::EEntityType::Field | kodgen::EEntityType::Variable)
 {}
 ```
 Doing so, whenever the parser goes through a property named Slider attached to a field or a variable, this property rule will be detected, allowing to generate code.
 
-4. Let's now implement the generateCode method to... generate code! The method takes 3 parameters:
+4. Let's now implement the generatePrePropertyAddCode method to... generate code! The method takes 3 parameters:
     - entity: The entity the property is attached to in the parsed code.
     - property: The property detected by the property rule. In our case, it is the slider property;
-    - userData: Pointer to a rfk::PropertyCodeGenData provided by Refureku to determine where in the generated file the code will be inserted;
-The string returned by the method is the generated code that will be inserted in the file.
+    - data: Data related to the generation context;
+The string returned by the method is the generated code that will be inserted just before the property is added to the entity. Other overridable methods exist to generate code at different locations in the generated file. (TODO: link to next part)
 
 ```cpp
 //SliderPropertyRule.cpp
 #include <Kodgen/InfoStructures/VariableInfo.h>
-#include <RefurekuGenerator/Properties/CodeGenData/PropertyCodeGenData.h>
 
-std::string SliderPropertyRule::generateCode(kodgen::EntityInfo const& entity, kodgen::Property const& property, void* userData) const noexcept
+std::string generatePrePropertyAddCode(kodgen::EntityInfo const& entity, kodgen::ComplexProperty const& property, rfk::PropertyCodeGenPropertyAddData& data) const noexcept
 {
-    //First, cast the userData to a PropertyCodeGenData* to check where the result is going to be inserted in the generated file
-    rfk::PropertyCodeGenData* data = reinterpret_cast<rfk::PropertyCodeGenData*>(userData);
-
-    //For the slider, we want to check that the entity type is a float at compile time, so we will use a static_assert, which can be used pretty much anywhere
-    //For the example, I chose to put it in the PrePropertyAdd
-    if (data->getCodeGenLocation() == rfk::ECodeGenLocation::PrePropertyAdd)
-    {
-        //We know that the entity is a field or a variable, so we can cast the entity parameter to the concrete type and get info from it
-        //FieldInfo inherits from VariableInfo so it's safe to cast entity to VariableInfo
-        kodgen::VariableInfo const& var = static_cast<kodgen::VariableInfo const&>(entity);
+    //For the slider, we want to check that the entity type is a float at compile-time, so we will use a static_assert, which can be used pretty much anywhere
+    //We know that the entity is a field or a variable, so we can cast the entity parameter to the concrete type and get info from it
+    //FieldInfo inherits from VariableInfo so it's safe to cast entity to VariableInfo
+    kodgen::VariableInfo const& var = static_cast<kodgen::VariableInfo const&>(entity);
     
-        return "static_assert(std::is_same_v<float, " + var.type.getName() + ">, \"Slider can only be used on float fields and variables.\");";
-    }
-
-    //When the code is not generated at "PrePropertyAdd" location, we don't generate any code for the Slider property.
-    return "";
+    return "static_assert(std::is_same_v<float, " + var.type.getName() + ">, \"Slider can only be used on float fields and variables.\");";
 }
 ```
 
@@ -119,43 +111,28 @@ class YourFileParserFactory : public rfk::FileParserFactory<rfk::FileParser>
 ## More about the generateCode method
 With a simple example like the Slider one, it is hard to demonstrate all the possibilities the generateCode method can offer. In this section, we will uncover in more detail the information we have to generate code.
 
-First, we wrote the following code in the example:
+First, we overrided the following method in the example:
 ```cpp
-rfk::PropertyCodeGenData* data = reinterpret_cast<rfk::PropertyCodeGenData*>(userData);
+std::string generatePrePropertyAddCode(kodgen::EntityInfo const& entity, kodgen::ComplexProperty const& property, rfk::PropertyCodeGenPropertyAddData& data) const noexcept override;
 ```
-Depending on the code gen location (accessible through data->getCodeGenLocation()), the type of userData is different, and casting to the most concrete type allows to access more information than we already have in the data variable. To demonstrate all the possibilities, we could write something like this:
+
+There are actually 4 more overridable methods that generate and insert code in different locations:
 ```cpp
-#include <RefurekuGenerator/Properties/CodeGenData/PropertyCodeGenData.h>
-#include <RefurekuGenerator/Properties/CodeGenData/PropertyCodeGenPropertyAddData.h>
-#include <RefurekuGenerator/Properties/CodeGenData/PropertyCodeGenFileHeaderData.h>
-#include <RefurekuGenerator/Properties/CodeGenData/PropertyCodeGenClassFooterData.h>
-#include <RefurekuGenerator/Properties/CodeGenData/PropertyCodeGenFileFooterData.h>
+std::string generateFileHeaderCode(kodgen::EntityInfo const& entity,
+                                   kodgen::ComplexProperty const& property,
+                                   rfk::PropertyCodeGenFileHeaderData& data) const noexcept override;
 
-std::string generateCode(kodgen::EntityInfo const& entity, kodgen::Property const& property, void* userData) const noexcept override
-{
-    std::string generatedCode;
-    rfk::PropertyCodeGenData* data = reinterpret_cast<rfk::PropertyCodeGenData*>(userData);
+std::string generatePostPropertyAddCode(kodgen::EntityInfo const& entity,
+                                        kodgen::ComplexProperty const& property,
+                                        rfk::PropertyCodeGenPropertyAddData& data) const noexcept override;
 
-    if (data->getCodeGenLocation() == rfk::ECodeGenLocation::FileHeader)
-    {
-        rfk::PropertyCodeGenFileHeaderData* concreteData = reinterpret_cast<rfk::PropertyCodeGenFileHeaderData*>(userData);
-    }
-    else if (data->getCodeGenLocation() == rfk::ECodeGenLocation::PrePropertyAdd ||
-             data->getCodeGenLocation() == rfk::ECodeGenLocation::PostPropertyAdd)
-    {
-        rfk::PropertyCodeGenPropertyAddData* concreteData = reinterpret_cast<rfk::PropertyCodeGenPropertyAddData*>(userData);
-        
-        //We could imagine that when we add our property, we automatically add another dependent property to the entity
-        generatedCode += "static DependentPropertyType p;"; //declare the property
-        generatedCode += concreteData->accessEntityVariable() + "addProperty(&p);"; //add it to the entity in the generated code
-        
-        //We can also access the property in the generated code and do things with it
-        generatedCode += concreteData->accessPropertyVariable() + "min += 2.0f;"; //add 2 to the min field of the slider property
-    }
-    //... the same goes on for PropertyCodeGenClassFooterData and PropertyCodeGenFileFooterData
+std::string generateClassFooterCode(kodgen::EntityInfo const& entity,
+                                    kodgen::ComplexProperty const& property,
+                                    rfk::PropertyCodeGenClassFooterData& data) const noexcept override;
 
-    return generatedCode;
-}
+std::string generateFileFooterCode(kodgen::EntityInfo const& entity,
+                                   kodgen::ComplexProperty const& property,
+                                   rfk::PropertyCodeGenFileFooterData& data) const noexcept override;
 ```
 
 Regarding the entity parameter, we wrote the following in the example:
