@@ -14,7 +14,7 @@ rfk::Archetype const* archetype = rfk::getArchetype</* the type you want */>();
 - if you are looking for an Enum, refer to [this section](https://github.com/jsoysouvanh/Refureku/wiki/Enum-&-EnumValue#retrieve-enums-and-enum-values-metadata);
 
 ### Method 3 - You only know the type name
-This method has a heavier cost compared to the 2 previous methods, so use it only if you can't use other methods:
+This method has a heavier performance cost compared to the 2 previous methods:
 ```cpp
 #include <Refureku/Refureku.h>
 
