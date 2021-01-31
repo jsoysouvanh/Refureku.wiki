@@ -197,13 +197,13 @@ delete instance2;
 
 You can also call makeInstance with parameters if you have a corresponding [CustomInstantiator](https://github.com/jsoysouvanh/Refureku/wiki/Properties#custominstantiator-method) method in your struct/class.
 
-### isBaseOf / inherhitsFrom
-Check whether a struct/class is the base class of or inherits from another struct/class.
+### isBaseOf / isSubclassOf
+Check whether a struct/class is a base class or subclass of another struct/class.
 ```cpp
 s.isBaseOf(sbase); //false
 s.isBaseOf(s); //true
-s.inheritsFrom(sbase); //true
-s.inheritsFrom(s); //false
+s.isSubclassOf(sbase); //true
+s.isSubclassOf(s); //false
 ```
 
 ## Create and register metadata for a non-reflected struct/class
