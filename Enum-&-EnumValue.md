@@ -142,10 +142,10 @@ rfk::Enum const* rfk::getEnum<ThirdPartyEnum>() noexcept
     {
         initialized = true;
 
-        //unordered_multiset elements are const to prevent hash modification when modifying an element
-        //Modifying the outerEntity doesn't impact the hash so we can safely const_cast and modify it without breaking the container
-        const_cast<rfk::EnumValue&>(*type.values.emplace("Value1", std::hash<std::string>()("ThirdPartyEnum@Value1"), 0u).first).outerEntity = &type;
-        const_cast<rfk::EnumValue&>(*type.values.emplace("Value2", std::hash<std::string>()("ThirdPartyEnum@Value2"), 2u).first).outerEntity = &type;
+        type.values.reserve(2);
+
+        type.addEnumValue("Value1", std::hash<std::string>()("ThirdPartyEnum@Value1"), 0u);
+        type.addEnumValue("Value2", std::hash<std::string>()("ThirdPartyEnum@Value2"), 2u);
     }
 
     return &type;
