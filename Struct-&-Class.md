@@ -195,7 +195,7 @@ delete instance;
 delete instance2;
 ```
 
-You can also call makeInstance with parameters if you have a corresponding [CustomInstantiator](https://github.com/jsoysouvanh/Refureku/wiki/Properties#custominstantiator-method) method in your struct/class.
+You can also call makeInstance with parameters if you have a corresponding [CustomInstantiator](https://github.com/jsoysouvanh/Refureku/wiki/Builtin-Properties#custominstantiator-method) method in your struct/class.
 
 ### isBaseOf / isSubclassOf
 Check whether a struct/class is a base class or subclass of another struct/class.
