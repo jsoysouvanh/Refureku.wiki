@@ -207,8 +207,11 @@ s.isSubclassOf(s); //false
 ```
 
 ## Create and register metadata for a non-reflected struct/class
-This could be useful when you want to reflect types from third-party libraries for example. One drawback however is that you won't be able to reflect fields or private stuff. It is theoretically possible to reflect fields manually, but it would mean rewriting the whole generated code manually, which is not realistic.  
-To reflect an existing class with methods, just inherit and/or wrap the class, like in the following example:
+This could be useful when you want to reflect types from third-party libraries for example.
+
+### Method 1
+Just inherit and/or wrap the class, like in the following example. 
+A major drawback, however, is that fields and methods you don't have access to can't be reflected.
 ```cpp
 //CustomString.h
 #pragma once
@@ -237,3 +240,103 @@ File_GENERATED
 ```
 
 Now you can use String instead of std::string in your code, and have access to reflected methods.
+
+### Method 2
+Write the registration code manually.
+One drawback however is that you won't be able to reflect members you can't access (protected/private members mostly).
+
+```cpp
+//Vector3.h
+#pragma once
+
+#include <type_traits>
+
+#include "Refureku/TypeInfo/Archetypes/Class.h"
+
+namespace some_namespace
+{
+    template <typename T>
+    class Vector3
+    {
+        static_assert(std::is_arithmetic_v<T>, "Can't make vectors with non-arithmetic types.");
+
+        public:
+            static inline T exampleStaticField;
+
+            T x;
+            T y;
+            T z;
+
+            static inline float dot(Vector3 const& lhs, Vector3 const& rhs)
+            {
+                return lhs.x * rhs.x + lhs.y * rhs.y + lhs.z * rhs.z;
+            }
+
+            inline float sqrSize() const noexcept
+            {
+                return x * x + y * y + z * z;
+            }
+        };
+
+        //Define a method which will contain the vector3f metadata
+        rfk::Class const& vector3fStaticGetArchetype();
+}
+
+using Vector3f = some_namespace::Vector3<float>;
+```
+
+```cpp
+//Vector3.cpp
+#include "Vector3.h"
+
+//Optionally include the properties used for the registration
+#include "CustomProperties.h"
+
+std::hash<std::string> stringHasher;
+
+rfk::Class const& some_namespace::vector3fStaticGetArchetype()
+{
+    static bool initialized = false;
+    static rfk::Class type("Vector3f", stringHasher("some_namespace::Vector3<float>"), sizeof(Vector3f));
+
+    if (!initialized)
+    {
+        initialized = true;
+
+        //Add properties to the class
+        static CustomProperty vector3fProp(2, 3);
+        type.addProperty(&vector3fProp);
+
+        //Register fields
+        rfk::Field* field;
+        field = type.addField("x", stringHasher("some_namespace::Vector3<float>::x"), rfk::Type::getType<float>(), rfk::EFieldFlags::Public, &type, offsetof(Vector3f, x));
+        field = type.addField("y", stringHasher("some_namespace::Vector3<float>::y"), rfk::Type::getType<float>(), rfk::EFieldFlags::Public, &type, offsetof(Vector3f, y));
+        field = type.addField("z", stringHasher("some_namespace::Vector3<float>::z"), rfk::Type::getType<float>(), rfk::EFieldFlags::Public, &type, offsetof(Vector3f, z));
+
+        //Optionally add properties to the fields
+        static CustomProperty fieldProp(1, 2);
+        field->addProperty(&fieldProp);
+
+        //Register static fields
+        rfk::StaticField* staticField = type.addStaticField("exampleStaticField", stringHasher("some_namespace::Vector3<float>::exampleStaticField"), rfk::Type::getType<float>(), rfk::EFieldFlags::Public | rfk::EFieldFlags::Static, &type, &some_namespace::Vector3<float>::exampleStaticField);
+
+        //Register methods
+        rfk::Method* method = type.addMethod("sqrSize", stringHasher("some_namespace::Vector3<float>::sqrSize()"), rfk::Type::getType<float>(),
+                std::make_unique<rfk::MemberFunction<Vector3f, float()>>(static_cast<float(Vector3f::*)() const noexcept>(&Vector3f::sqrSize)),
+                rfk::EMethodFlags::Public | rfk::EMethodFlags::Inline | rfk::EMethodFlags::Const);
+
+        //Register static methods
+        rfk::StaticMethod* staticMethod = type.addStaticMethod("dot", stringHasher("some_namespace::Vector3<float>::dot(Vector3 const&, Vector3 const&)"), rfk::Type::getType<float>(),
+                std::make_unique<rfk::NonMemberFunction<float(Vector3f const&, Vector3f const&)>>(static_cast<float(*)(Vector3f const&, Vector3f const&)>(&Vector3f::dot)),
+                rfk::EMethodFlags::Public | rfk::EMethodFlags::Static | rfk::EMethodFlags::Inline);
+
+        staticMethod->parameters.reserve(2);
+        staticMethod->addParameter("lhs", rfk::Type::getType<Vector3f const&>())->addParameter("rhs", rfk::Type::getType<Vector3f const&>());
+    }
+
+    return type;
+}
+
+//Register the class at file level
+rfk::ArchetypeRegisterer vector3fRegisterer = &some_namespace::vector3fStaticGetArchetype();
+```
