@@ -63,6 +63,16 @@ File_GENERATED
 
 ## Retrieve namespace metadata
 
+### Method 1 - From the namespace id
+```cpp
+#include <Refureku/Refureku.h>
+
+//...
+uint64_t namespaceId = 42u;
+rfk::Namespace const* f = rfk::Database::getNamespace(namespaceId);
+```
+
+### Method 2 - From the namespace name
 ```cpp
 #include <Refureku/Refureku.h>
 
