@@ -252,6 +252,7 @@ One drawback however is that you won't be able to reflect members you can't acce
 #include <type_traits>
 
 #include "Refureku/TypeInfo/Archetypes/Class.h"
+#include "Refureku/TypeInfo/Archetypes/GetArchetype.h" //To specialize rfk::getArchetype
 
 namespace some_namespace
 {
@@ -277,24 +278,31 @@ namespace some_namespace
                 return x * x + y * y + z * z;
             }
         };
-
-        //Define a method which will contain the vector3f metadata
-        rfk::Class const& vector3fStaticGetArchetype();
 }
 
 using Vector3f = some_namespace::Vector3<float>;
+
+//The specialization must be inside the rfk namespace
+namespace rfk
+{
+    template <>
+    Archetype const* getArchetype<Vector3f>() noexcept;
+}
 ```
 
 ```cpp
 //Vector3.cpp
 #include "Vector3.h"
 
+#include <Refureku/TypeInfo/Archetypes/ArchetypeRegisterer.h>
+
 //Optionally include the properties used for the registration
 #include "CustomProperties.h"
 
 std::hash<std::string> stringHasher;
 
-rfk::Class const& some_namespace::vector3fStaticGetArchetype()
+template <>
+rfk::Archetype const* rfk::getArchetype<Vector3f>() noexcept
 {
     static bool initialized = false;
     static rfk::Class type("Vector3f", stringHasher("some_namespace::Vector3<float>"), sizeof(Vector3f));
@@ -334,9 +342,9 @@ rfk::Class const& some_namespace::vector3fStaticGetArchetype()
         staticMethod->addParameter("lhs", rfk::Type::getType<Vector3f const&>())->addParameter("rhs", rfk::Type::getType<Vector3f const&>());
     }
 
-    return type;
+    return &type;
 }
 
-//Register the class at file level
-rfk::ArchetypeRegisterer vector3fRegisterer = &some_namespace::vector3fStaticGetArchetype();
+//Register the class to the database (note that it is not registered in any namespace)
+rfk::ArchetypeRegisterer vector3fRegisterer = rfk::getArchetype<Vector3f>();
 ```
