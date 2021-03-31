@@ -1,5 +1,5 @@
 ## Retrieve an archetype metadata
-### Method 1 - You know the concrete type of the archetype
+### Method 1 - From the archetype type
 This function requires the queried type **to be complete**, so it won't work on forward declared types even if they are reflected in another file.
 ```cpp
 #include <Refureku/Refureku.h>
@@ -9,11 +9,20 @@ This function requires the queried type **to be complete**, so it won't work on 
 rfk::Archetype const* archetype = rfk::getArchetype</* the type you want */>();
 ```
 
-### Method 2 - You know the type name and the kind of archetype
+### Method 2 - From the archetype id
+```cpp
+#include <Refureku/Refureku.h>
+
+//...
+uint64_t archetypeId = 42u;
+rfk::Archetype const* archetype = rfk::Database::getArchetype(archetypeId);
+```
+
+### Method 3 - From the archetype name and kind
 - if you are looking for a Struct or a Class, refer to [this section](https://github.com/jsoysouvanh/Refureku/wiki/Struct-&-Class#retrieve-structsclasses-metadata);
 - if you are looking for an Enum, refer to [this section](https://github.com/jsoysouvanh/Refureku/wiki/Enum-&-EnumValue#retrieve-enums-and-enum-values-metadata);
 
-### Method 3 - You only know the type name
+### Method 4 - From the archetype name
 This method has a heavier performance cost compared to the 2 previous methods:
 ```cpp
 #include <Refureku/Refureku.h>
