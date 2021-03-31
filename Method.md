@@ -29,6 +29,21 @@ File_GENERATED
 ```
 
 ## Retrieve methods metadata
+
+### Method 1 - From the method id
+```cpp
+#include <Refureku/Refureku.h>
+
+//...
+uint64_t methodId = 42u;
+uint64_t staticMethodId = 43u;
+
+rfk::Method const* method = rfk::Database::getMethod(methodId);
+rfk::StaticMethod const* staticMethod = rfk::Database::getStaticMethod(staticMethodId);
+```
+
+### Method 2 - From the method class
+
 This is explained in [this section](https://github.com/jsoysouvanh/Refureku/wiki/Struct-&-Class#getmethod--getmethods--getstaticmethod--getstaticmethods).
 
 ## Available information
