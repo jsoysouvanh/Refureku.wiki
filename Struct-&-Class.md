@@ -251,8 +251,8 @@ One drawback however is that you won't be able to reflect members you can't acce
 
 #include <type_traits>
 
-#include "Refureku/TypeInfo/Archetypes/Class.h"
-#include "Refureku/TypeInfo/Archetypes/GetArchetype.h" //To specialize rfk::getArchetype
+#include <Refureku/TypeInfo/Archetypes/Class.h>
+#include <Refureku/TypeInfo/Archetypes/GetArchetype.h> //To specialize rfk::getArchetype
 
 namespace some_namespace
 {
