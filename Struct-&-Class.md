@@ -277,7 +277,7 @@ namespace some_namespace
             {
                 return x * x + y * y + z * z;
             }
-        };
+    };
 }
 
 using Vector3f = some_namespace::Vector3<float>;
