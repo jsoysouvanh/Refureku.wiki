@@ -31,7 +31,6 @@ rfk::Enum const* e = rfk::getEnum<ExampleEnum>();
 
 ### Method 2 - From the enum id
 ```cpp
-#include "Example.h"
 #include <Refureku/Refureku.h>
 
 //...
