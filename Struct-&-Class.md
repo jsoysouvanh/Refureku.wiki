@@ -39,7 +39,19 @@ rfk::Struct const& s = ExampleStruct::staticGetArchetype();
 rfk::Class const& c = ExampleClass::staticGetArchetype();
 ```
 
-### Method 2 - From the struct/class name
+### Method 2 - From the struct/class id
+```cpp
+#include <Refureku/Refureku.h>
+
+//...
+uint64_t structId = 42u;
+uint64_t classId = 43u;
+
+rfk::Struct const* s = rfk::Database::getStruct(structId);
+rfk::Class const* c = rfk::Database::getClass(classId);
+```
+
+### Method 3 - From the struct/class name
 ```cpp
 #include <Refureku/Refureku.h>
 //Don't need to include Example.h, however Example.h must be included somewhere in the program
@@ -50,7 +62,7 @@ rfk::Struct const* s = rfk::Database::getStruct("ExampleStruct");
 rfk::Class const* c = rfk::Database::getClass("ExampleClass");
 ```
 
-### Method 3 - From an instance of the struct/class
+### Method 4 - From an instance of the struct/class
 To use this method, your struct/class must inherit directly or indirectly from rfk::Object:
 ```cpp
 //Example.h
