@@ -29,7 +29,17 @@ File_GENERATED
 rfk::Enum const* e = rfk::getEnum<ExampleEnum>();
 ```
 
-### Method 2 - From the enum name
+### Method 2 - From the enum id
+```cpp
+#include "Example.h"
+#include <Refureku/Refureku.h>
+
+//...
+uint64_t enumId = 42u;
+rfk::Enum const* e = rfk::Database::getEnum(enumId);
+```
+
+### Method 3 - From the enum name
 ```cpp
 #include <Refureku/Refureku.h>
 //Don't need to include Example.h, however Example.h must be included somewhere in the program
