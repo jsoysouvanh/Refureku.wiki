@@ -28,6 +28,20 @@ int ExampleClass::i = 0;
 ```
 
 ## Retrieve fields/static fields metadata
+
+### Method 1 - From the field id
+```cpp
+#include <Refureku/Refureku.h>
+
+//...
+uint64_t fieldId = 42u;
+uint64_t staticFieldId = 43u;
+
+rfk::Field const* field = rfk::Database::getField(fieldId);
+rfk::StaticField const* staticField = rfk::Database::getStaticField(staticFieldId);
+```
+
+### Method 2 - From the field class
 This is explained in [this section](https://github.com/jsoysouvanh/Refureku/wiki/Struct-&-Class#getfield--getfields--getstaticfield--getstaticfields).
 
 ## Available information
