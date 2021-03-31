@@ -19,6 +19,17 @@ File_GENERATED
 ```
 
 ## Retrieve functions metadata
+
+### Method 1 - From the function id
+```cpp
+#include <Refureku/Refureku.h>
+
+//...
+uint64_t funcId = 42u;
+rfk::Function const* f = rfk::Database::getFunction(funcId);
+```
+
+### Method 2 - From the function name
 ```cpp
 #include <Refureku/Refureku.h>
 //Don't need to include Example.h but it must be included in at least one source file
