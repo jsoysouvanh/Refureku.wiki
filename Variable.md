@@ -27,6 +27,16 @@ std::string normalVariable = "example";
 
 ## Retrieve variables metadata
 
+### Method 1 - From the variable id
+```cpp
+#include <Refureku/Refureku.h>
+
+//...
+uint64_t varId = 42u;
+rfk::Variable const* v = rfk::Database::getVariable(varId);
+```
+
+### Method 2 - From the variable name
 ```cpp
 #include <Refureku/Refureku.h>
 
