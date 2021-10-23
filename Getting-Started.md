@@ -173,7 +173,8 @@ You will find built executables / shared libraries in **Refureku/Build/Release/B
 ### _(optional)_ Run the tests
 
 ```shell
-> cd Build/Release
+> cmake --build Build/Release --config Release --target RefurekuTests
 >
+> cd Build/Release
 > ctest -C Release -V -R RefurekuTests
 ```
