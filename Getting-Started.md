@@ -1,5 +1,4 @@
 ## Index
-
 - [Integrate Refureku in your program](#integrate-refureku-in-your-program)
   - [Get the binaries](#get-the-binaries)
   - [Project settings](#project-settings)
@@ -13,15 +12,12 @@
   - [_(optional)_ Run the tests](#optional-run-the-tests)
 
 ## Integrate Refureku in your program
-
 Concrete integration examples with cmake and Visual Studio are available in [this repository](https://github.com/jsoysouvanh/RefurekuIntegration).
 
 ### Get the binaries
-
 First of all, [get the latest binaries](https://github.com/jsoysouvanh/Refureku/releases/latest) available for your platform, or [build Refureku from source](#build-refureku-from-source). Binaries are available for Windows, Linux and MacOS in the Releases section of the github repository.
 
 ### Project settings
-
 This step by step tutorial shows how to proceed with CMake, but it can be translated to any build system.
 
 1. First, make sure you compile in c++17 or later:
@@ -56,7 +52,6 @@ add_dependencies(MyAmazingProgram RunRefurekuGenerator)
 > **Note:** A template RefurekuSettings.toml file is distributed in the binaries, and is also available in the git repository.
 
 ### Generator configuration
-
 The Refureku code generator shipped with the binaries uses the configuration stored in the RefurekuSettings.toml file to generate appropriate code for your program. If you want to customize further the generation process, you might want to [integrate the code generator](#TODO) yourself.  
 
 The provided template contains all the available properties, but we are going to focus on the ones that **MUST** be set to enable reflection in our project, from top to bottom.
@@ -99,7 +94,6 @@ compilerExeName = "clang++"
 ```
 
 ### Integration test
-
 Before running your program, make sure that the Refureku dynamic library is in a suitable directory (tipically next to your executable), and that libclang is next to the RefurekuGenerator. Additionally, Windows users should make sure vswhere.exe is next to the RefurekuGenerator as well.  
 
 We should be ready to test the integration! Add the following test file in your include directory:
@@ -131,7 +125,6 @@ int main()
 If any problem occurs, make sure to check the build logs to track any warning / error issued by the code generator.  If it doesn't help, you can [open an issue here](https://github.com/jsoysouvanh/Refureku/issues).
 
 ## Build Refureku from source
-
 ### Requirements:
 - CMake 3.15.0+
 - A compatible compiler: MSVC Platform Toolset v141+ / GCC8.0.0+ / Clang 7.0.0+.
@@ -146,6 +139,7 @@ Clone the git repository **with its submodules**:
 ```
 
 ### Generate the project
+
 ```shell
 > cmake -B Build/Release -DCMAKE_BUILD_TYPE=Release -G "<Generator>"
 ```

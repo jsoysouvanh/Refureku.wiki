@@ -1,6 +1,9 @@
 [Home](Home)
 - [Getting Started](Getting-Started)
-- [Reflect entities](Reflect-entities)
+- Basics
+  - [Inject reflection code](Inject-reflection-code)
+  - [Reflect entities](Reflect-entities)
+- Features
 - Framework Overview
   - [[Entity]]
   - [[Archetype]]

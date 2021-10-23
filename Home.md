@@ -1,3 +1,5 @@
+[![documentation](https://img.shields.io/badge/API-documentation-ff69b4)](https://jsoysouvanh.github.io/Refureku/)
+
 Welcome to the Refureku wiki!
 
 Refureku is a powerful C++17 RTTI free runtime reflection library based on [Kodgen](https://github.com/jsoysouvanh/Kodgen). It allows to retrieve information on namespaces, structs/classes, fields, methods, non-member variables, non-member functions, enums, and enum values at runtime.
