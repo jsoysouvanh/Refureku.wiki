@@ -6,6 +6,11 @@
   - [Generator configuration](#generator-configuration)
   - [Integration test](#integration-test)
 - [Build Refureku from source](#build-refureku-from-source)
+  - [Requirements](#requirements)
+  - [Clone the repository](#clone-the-repository)
+  - [Generate the project](#generate-the-project)
+  - [Build the library and code generator](#build-the-library-and-code-generator)
+  - [_(optional)_ Run the tests](#optional-run-the-tests)
 
 ## Integrate Refureku in your program
 
@@ -13,7 +18,7 @@ Concrete integration examples with cmake and Visual Studio are available in [thi
 
 ### Get the binaries
 
-First of all, [get the latest binaries](https://github.com/jsoysouvanh/Refureku/releases/latest) available for your platform, or [build Refureku from source](#build-refureku-from-source). Binaries are available for Windows, Linux and MacOS X in the Releases section of the github repository.
+First of all, [get the latest binaries](https://github.com/jsoysouvanh/Refureku/releases/latest) available for your platform, or [build Refureku from source](#build-refureku-from-source). Binaries are available for Windows, Linux and MacOS in the Releases section of the github repository.
 
 ### Project settings
 
@@ -127,4 +132,48 @@ If any problem occurs, make sure to check the build logs to track any warning / 
 
 ## Build Refureku from source
 
-TODO
+### Requirements:
+- CMake 3.15.0+
+- A compatible compiler: MSVC Platform Toolset v141+ / GCC8.0.0+ / Clang 7.0.0+.
+
+### Clone the repository
+Clone the git repository **with its submodules**:
+
+```shell
+> git clone --recurse-submodules https://github.com/jsoysouvanh/Refureku.git
+>
+> cd Refureku
+```
+
+### Generate the project
+```shell
+> cmake -B Build/Release -DCMAKE_BUILD_TYPE=Release -G "<Generator>"
+```
+
+Most common generators include:
+  - Visual Studio 15 2017
+  - Visual Studio 16 2019
+  - Unix Makefiles
+  - Ninja
+  - Type cmake -G for more information
+
+> **Note:** If you use Visual Studio generator, the default target platform may vary so you should specify it explicitely. See the [generator documentation](https://cmake.org/cmake/help/v3.15/generator/Visual%20Studio%2016%202019.html) for more information.
+> ```shell
+> > cmake -B Build/Release -DCMAKE_BUILD_TYPE=Release -G "Visual Studio 16 2019" -A x64
+> ```
+
+### Build the library and code generator
+
+```shell
+> cmake --build Build/Release --config Release --target RefurekuGenerator Refureku
+```
+
+You will find built executables / shared libraries in **Refureku/Build/Release/Bin** and static libraries in **Refureku/Build/Release/Lib**.
+
+### _(optional)_ Run the tests
+
+```shell
+> cd Build/Release
+>
+> ctest -C Release -V -R RefurekuTests
+```
