@@ -1,5 +1,6 @@
-[[Home]]
-- [[Reflect entities]]
+[Home](Home)
+- [Getting Started](Getting-Started)
+- [Reflect entities](Reflect-entities)
 - Framework Overview
   - [[Entity]]
   - [[Archetype]]

@@ -1,0 +1,130 @@
+## Index
+
+- [Integrate Refureku in your program](#integrate-refureku-in-your-program)
+  - [Get the binaries](#get-the-binaries)
+  - [Project settings](#project-settings)
+  - [Generator configuration](#generator-configuration)
+  - [Integration test](#integration-test)
+- [Build Refureku from source](#build-refureku-from-source)
+
+## Integrate Refureku in your program
+
+Concrete integration examples with cmake and Visual Studio are available in [this repository](https://github.com/jsoysouvanh/RefurekuIntegration).
+
+### Get the binaries
+
+First of all, [get the latest binaries](https://github.com/jsoysouvanh/Refureku/releases/latest) available for your platform, or [build Refureku from source](#build-refureku-from-source). Binaries are available for Windows, Linux and MacOS X in the Releases section of the github repository.
+
+### Project settings
+
+This step by step tutorial shows how to proceed with CMake, but it can be translated to any build system.
+
+1. First, make sure you compile in c++17 or later:
+
+```cmake
+target_compile_features(MyAmazingProgram PUBLIC cxx_std_17)
+```
+
+2. Add Refureku headers:
+
+```cmake
+target_include_directories(MyAmazingProgram PUBLIC Path/To/Refureku/Include)
+```
+
+3. Link againt Refureku:
+
+```cmake
+target_link_directories(MyAmazingProgram PRIVATE Path/To/Refureku/Bin)
+target_link_libraries(MyAmazingProgram PRIVATE Refureku)
+```
+
+4. Make a custom event in your build system to run the Refureku code generator before each compilation:
+
+```cmake
+add_custom_target(RunRefurekuGenerator
+	WORKING_DIRECTORY ${PROJECT_SOURCE_DIR}  #PROJECT_SOURCE_DIR is the path to the directory containing the Cmake with the project command
+	COMMAND Path/To/RefurekuGenerator Path/To/RefurekuSettings.toml)
+
+add_dependencies(MyAmazingProgram RunRefurekuGenerator)
+```
+
+> **Note:** A template RefurekuSettings.toml file is distributed in the binaries, and is also available in the git repository.
+
+### Generator configuration
+
+The Refureku code generator shipped with the binaries uses the configuration stored in the RefurekuSettings.toml file to generate appropriate code for your program. If you want to customize further the generation process, you might want to [integrate the code generator](#TODO) yourself.  
+
+The provided template contains all the available properties, but we are going to focus on the ones that **MUST** be set to enable reflection in our project, from top to bottom.
+
+> **Note**: All the paths must be written between ''' '''' and must be absolute or relative to your **working directory** specified in the previous step (add_custom_target command in CMake). 
+
+1. **toProcessDirectories**: A list of directories containing files with reflected entities. Just add you main include directory.
+
+```toml
+toProcessDirectories = [ '''./Include''' ] #Replace by the path to your include project's main include directory.
+```
+
+> **Note:** If your project contains a lot of non-reflected files, you might want to group all your reflected files in specific directories and use them in place of your global include directory to speed-up the code generation process.
+
+2. **ignoredDirectories**: A list of directories the generator should ignore. It is common to always ignore the output directory since we don't want to generate code for the generated code itself.
+
+```toml
+ignoredDirectories = [ '''./Include/Generated''' ]
+```
+
+3. **outputDirectory**: Directory in which the generator output files will be generated.
+
+```toml
+outputDirectory = '''./Include/Generated'''
+```
+
+4. **projectIncludeDirectories**: A list of all your project include directories. This list **MUST** absolutely contain all of your project include directories, or the generation will fail.
+
+```toml
+projectIncludeDirectories = [
+  '''./Include''', #Our project include directory
+  '''./Path/To/Refureku/Include'''  #Refureku include directory
+]
+```
+
+5. **compilerExeName**: The compiler you are using to compile your program. Can be one of msvc, clang++ or g++. You can target a specific version of clang++ or g++, the only requirement being that it is a valid command when used in a terminal.
+
+```toml
+compilerExeName = "clang++"
+```
+
+### Integration test
+
+Before running your program, make sure that the Refureku dynamic library is in a suitable directory (tipically next to your executable), and that libclang is next to the RefurekuGenerator. Additionally, Windows users should make sure vswhere.exe is next to the RefurekuGenerator as well.  
+
+We should be ready to test the integration! Add the following test file in your include directory:
+
+```cpp
+//IntegrationTest.h
+#include "Generated/IntegrationTest.rfkh.h"
+
+enum class ENUM() IntegrationTest {}
+
+File_IntegrationTest_GENERATED
+```
+
+And in your main file:
+
+```cpp
+#include <cassert>
+
+#include "Generated/IntegrationTest.rfks.h"
+
+int main()
+{
+  assert(rfk::getDatabase().getFileLevelEnumByName("IntegrationTest") != nullptr);
+
+  return 0;
+}
+```
+
+If any problem occurs, make sure to check the build logs to track any warning / error issued by the code generator.  If it doesn't help, you can [open an issue here](https://github.com/jsoysouvanh/Refureku/issues).
+
+## Build Refureku from source
+
+TODO
