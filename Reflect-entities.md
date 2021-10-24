@@ -156,6 +156,13 @@ namespace reflected_namespace NAMESPACE()
 {
 }
 ```
+C++17 nested namespace declaration is also supported, but note that all namespaces will be assigned the same properties:
+
+```cpp
+namespace reflected_namespace::nested_namespace NAMESPACE()
+{
+}
+```
 
 ### Change reflection macro names
 The reflection macro name for each entity can be changed by updating the values of [Entity]macroName in the **RefurekuSettings.toml** file:

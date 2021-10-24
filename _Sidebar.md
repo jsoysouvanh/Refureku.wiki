@@ -4,11 +4,15 @@
   - [Inject reflection code](Inject-reflection-code)
   - [Reflect entities](Reflect-entities)
 - Features
+  - [Database](Database)
   - [Entity cast](Entity-cast)
   - [Type](Type)
-  - Native properties
-  - Create custom properties
+  - [Properties](Properties)
+    - Native properties
+    - Create custom properties
   - Reflect incomplete types
+  - Read/Write variables
+  - Find and call functions
 - Framework Overview
   - [[Entity]]
   - [[Archetype]]
@@ -18,9 +22,3 @@
   - [[Field]]
   - [[Function]]
   - [[Method]]
-  - [[Namespace]]
-- [[Properties]]
-  - [[Builtin Properties]]
-  - [[Custom Properties]]
-  - [[Generate property specific code]]
-- [[Customization]]
