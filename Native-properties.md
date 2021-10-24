@@ -1,135 +1,114 @@
 
-- [ParseAllNested](https://github.com/jsoysouvanh/Kodgen#parseallnested-namespace--struct--class)
-- [CustomInstantiator](#custominstantiator-method)
-- [PropertySettings](#propertysettings-property)
+- [ParseAllNested](#parseallnested)
+- [CustomInstantiator](#instantiator)
+- [PropertySettings](#propertysettings)
 
-### CustomInstantiator (Method)
-CustomInstantiator is used to provide custom ways of instantiating a struct or class through the rfk::Struct::makeInstance method. By default, we can only call this method without parameters (it will call the default constructor if it is not deleted, otherwise the method will return nullptr). Using the CustomInstantiator property, we can write the following:
+### ParseAllNested
+**Valid entities**: Namespace, Struct, Class
+
+The ParseAllNested property is a hint to the code generator to reflect all nested entities automatically.
 
 ```cpp
-#pragma once
+#include <Refureku/Properties/ParseAllNested.h>
 
-#include <iostream>
-
-#include "Generated/ExampleClass.rfk.h"
-
-class RFKClass() ExampleClass
+namespace ExampleNamespace NAMESPACE(kodgen::ParseAllNested)
 {
-    protected:
-        RFKMethod(CustomInstantiator)
-        static ExampleClass* customInstantiateMethod(int i, float f)
-        {
-            std::cout << "Use customInstantiateMethod(int i, float f)" << std::endl;
+    //This enum is reflected even without the ENUM() macro
+    enum class ExampleEnum {};
+};
+```
 
-            return new ExampleClass(i, f);
+### Instantiator
+**Valid entity**: Static method returning rfk::SharedPtr\<OuterClass>
+
+The Instantiator property is used to provide custom ways of instantiating a struct or class through the rfk::Struct::makeSharedInstance method. A Instantiator tagged method **MUST** be static and return a rfk::SharedPtr to the outer class. If the method doesn't fulfill those requirements, the compilation will fail with an explicit error message.
+
+Using the Instantiator property on a parameterless method will override the default instantiator of the class.
+
+```cpp
+class CLASS() ExampleClass
+{
+    private:
+        METHOD(rfk::Instantiator)
+        static rfk::SharedPtr<ExampleClass> customInstantiator(int i, float f)
+        {
+            return rfk::makeShared<ExampleClass>(i, f);
         }
 
     public:
-        ExampleClass() = delete;
-        ExampleClass(int i, float f) {  }
+        ExampleClass(int i, float f) {}
 
     ExampleClass_GENERATED
 };
-
-File_GENERATED
 ```
+
+Now, the rfk::Struct::makeSharedInstance will automatically call the customInstantiator method if the provided parameters match:
 
 ```cpp
-#include "ExampleClass.h"
+rfk::Class const* c = ExampleClass::staticGetArchetype();
 
-//...
-
-rfk::Class const& c = ExampleClass::staticGetArchetype();
-
-/**
-*    Return nullptr because ExampleClass is not default constructible.
-*    However, if we define a CustomInstantiator tagged method which takes no argument,
-*    it will be used.
-*/
-ExampleClass* instance1 = c.makeInstance<ExampleClass>();
-
-//ExampleClass will be instantiated through customInstantiateMethod
-ExampleClass* instance2 = c.makeInstance<ExampleClass>(42, 3.14f);
-
-delete instance1;
-delete instance2;
+//ExampleClass will be instantiated through customInstantiator
+rfk::SharedPtr<ExampleClass> instance = c.makeSharedInstance<ExampleClass>(42, 3.14f);
 ```
 
-A CustomInstantiator tagged method **MUST** be static and return a pointer to the outer class. If the method doesn't fulfill those requirements, the compilation will fail with an explicit error message.
+### PropertySettings
+**Valid entity**: Struct or Class deriving from rfk::Property
 
-Using the CustomInstantiator property on a parameterless method will override the default instantiator of the class.
-
-### PropertySettings (Property)
-PropertySettings allows to define how a property should be used. It can only be attached to a property declaration (struct or class), inheriting from rfk::Property. It takes 3 parameters (the 2nd and 3rd ones being optional):
+PropertySettings allows to define how a property should be used. It takes 3 parameters (the 2nd and 3rd ones being optional):
 1. targetEntityKind: The kind of entities the property can be attached to. Use the | operator to make a mask of all entities the property can be attached to.
 2. allowMultiple: Is this property allowed to be attached multiple times to the same entity?
-3. shouldInherit: This argument is only relevant if targetEntityKind contains at least one of Struct, Class and Method. When set to true, this property will be inherited by structs/classes inheriting from any struct/class using this property. It works the same for methods override.  
-
-Let's clarify with a concrete example:
+3. shouldInherit: This argument is only relevant if targetEntityKind contains at least one of Struct, Class or Method. When set to true, this property will be inherited by structs/classes inheriting from any struct/class using this property. It works the same for methods override.  
 
 ```cpp
-//ExampleProperty.h
-#pragma once
-
 #include <Refureku/TypeInfo/Properties/PropertySettings.h>
 
-#include "Generated/ExampleProperty.rfk.h"
-
-struct RFKStruct(PropertySettings(rfk::EEntityKind::Field | rfk::EEntityKind::Class, false, true))
+class CLASS(rfk::PropertySettings(rfk::EEntityKind::Class | rfk::EEntityKind::Function, false, true))
     ExampleProperty : public rfk::Property
 {
+    public:
+        int value = 0;
+
+        ExampleProperty(int v = 0):
+            value{v}
+        {}
+
     ExampleProperty_GENERATED
 };
 ```
 
 ```cpp
-//Test.h
-#pragma once
+//OK
+FUNCTION(ExampleProperty)
+void func();
+```
 
-#include "ExampleProperty.h"
+```cpp
+//Compilation error, ExampleProperty can't be used more than once per entity (allowMultiple: false)
+FUNCTION(ExampleProperty, ExampleProperty)
+void func2();
+```
 
-#include "Generated/Test.rfk.h"
+```cpp
+//Compilation error since rfk::EEntityKind::Enum is not part of the targetEntityKind mask of ExampleProperty
+enum class ENUM(ExampleProperty) TestEnum {};
+```
 
-//This will generate a compilation error as rfk::EEntityKind::Struct is not part of the targetEntityKind mask for ExampleProperty
-struct RFKStruct(ExampleProperty) TestStruct { TestStruct_GENERATED };
+```cpp
+//OK
+class CLASS(ExampleProperty) TestClass { TestClass_GENERATED };
 
-//rfk::EEntityKind::Class is part of the targetEntityKind mask, it's fine
-class RFKClass(ExampleProperty) TestClass
-{
-    //This will generated a compilation error as ExampleProperty can be attached maximum once per entity (allowMultiple: false)
-    RFKField(ExampleProperty, ExampleProperty)
-    int i;
+//TestClass2 inherits from TestClass' ExampleProperty
+class CLASS() TestClass2 : public TestClass { TestClass2_GENERATED };
 
-    TestClass_GENERATED
-};
+TestClass2::staticGetArchetype().getProperty<ExampleProperty>() != nullptr; //true
+```
 
-//Without having to specify anything explicitly TestClass2 will inherit from ExampleProperty
-class RFKClass() TestClass2 : public TestClass
-{
-    TestClass2_GENERATED
-};
-
-//It is still possible to override the property by specifying it in the reflection macro.
-//If ExampleProperty::allowMultiple is false, the new declaration will override the inherited one.
-//If ExampleProperty::allowMultiple is true, TestClass3 will have both the inherited and the new declaration of ExampleProperty.
-class RFKClass(ExampleProperty) TestClass3 : public TestClass
+```cpp
+//allowMultiple is false, so override the inherited ExampleProperty
+class CLASS(ExampleProperty(42)) TestClass3 : public TestClass
 {
     TestClass3_GENERATED
 };
 
-File_GENERATED
-```
-
-```cpp
-//main.cpp
-#include "Test.h"
-
-//...
-
-TestClass::staticGetArchetype().getProperty<ExampleProperty>() != nullptr; //true
-TestClass2::staticGetArchetype().getProperty<ExampleProperty>() != nullptr; //true, because inherited from TestClass
-
-TestClass3::staticGetArchetype().getProperties<ExampleProperty>().size() == 1;
-//true, because overridden the ExampleProperty inherited from TestClass
-//If ExampleProperty::allowMultiple was true, the size would have been 2
+TestClass3::staticGetArchetype().getProperty<ExampleProperty>()->value == 42; //true
 ```
