@@ -14,4 +14,4 @@
   - [Incomplete type reflection](Incomplete-type-reflection)
   - Manual reflection
   - [Read/Write variables](ReadWrite-variables)
-  - Find and call functions
+  - [Call functions](Call-functions)

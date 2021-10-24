@@ -45,5 +45,8 @@ var.set(42);
 ```
 
 > **WARNING**: The set method uses template deduction to determine the type of the passed value. Sometimes, the template deduction will yield a different type than expected (for example const char (&)[] instead of std::string), in which case you should explicitely specify the template type.
+> ```cpp
+> var.set<int>(42);
+> ```
 
 > **Note**: If you try to write into a const variable, a rfk::ConstViolation exception will be thrown.
