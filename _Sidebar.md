@@ -8,8 +8,8 @@
   - [Entity cast](Entity-cast)
   - [Type](Type)
   - [Properties](Properties)
-    - Native properties
-    - Create custom properties
+    - [Native properties](Native-properties)
+    - [Create custom properties](Create-custom-properties)
   - Class template reflection
   - Incomplete type reflection
   - Manual reflection

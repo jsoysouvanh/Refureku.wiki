@@ -1,38 +1,31 @@
-Properties are additional data that can be attached to any entity through the reflection macro. [Some properties are native](https://github.com/jsoysouvanh/Refureku/wiki/Builtin-Properties) to Refureku and can be used right away, but it is also possible to [create new properties](https://github.com/jsoysouvanh/Refureku/wiki/Custom-Properties) very easily. Properties can also [generate user-defined code](https://github.com/jsoysouvanh/Refureku/wiki/Generate-property-specific-code) in files using them.
+Properties are classes that can be attached to any entity through the reflection macro. [Some properties are native](Native-properties) to Refureku, but it is also possible to [create new properties](Create-custom-properties) very easily. Thanks to Kodgen, properties can also be used to [generate custom code](#TODO).
 
-### Retrieve properties from an entity
+## Attach a property to an entity
+Just like any other class, one must include the file declaring a property before using it.
 
-Consider the following header file:
 ```cpp
-//ExampleClass.h
-#pragma once
+#include "ExampleProperty.h"
 
-#include <Refureku/NativeProperties.h>
-
-#include "Generated/ExampleClass.rfk.h"
-
-class RFKClass(ParseAllNested) ExampleClass
-{
-    ExampleClass_GENERATED
-};
-
-File_GENERATED
+enum class ENUM(ExampleProperty) ExampleEnum {};
 ```
 
+Here, a default-constructed instance of ExampleProperty is attached to the ExampleEnum entity.  
+You can of course use a non-default constructor as well:
+
 ```cpp
-#include "ExampleClass.h"
+enum class ENUM(ExampleProperty("Jan", "Ken", "Pon")) ExampleEnum {};
+```
 
-//...
+> **Note**: You don't need to add {} or () when default-constructing a property.
 
-rfk::Class const& classArchetype = ExampleClass::staticGetArchetype();
+## Retrieve properties from an entity
+The rfk::Entity class contains a few methods to retrieve entities, by name, static type, predicate or index. Check the [entity documentation](https://jsoysouvanh.github.io/Refureku/classrfk_1_1_entity.html) for details.
 
-//Retrieve ParseAllNested by static type
-ParseAllNested const* prop1 = classArchetype.getProperty<ParseAllNested>();
+```cpp
+rfk::Entity const* entity = rfk::getDatabase().getFileLevelEnumByName("ExampleEnum");
 
-//Retrieve a property by predicate
-//This retrieves the first property having an int field named i
-rfk::Property const* prop2 = classArchetype.getProperty([](rfk::Property const* p)
-  {
-    rfk::Field const* f = p->getArchetype().getField("i");
-    return f != nullptr && f->type == rfk::Type::getType<int>();
-  });
+if (rfk::ExampleProperty const* p = entity->getProperty<ExampleProperty>())
+{
+    //Use p
+}
+```
