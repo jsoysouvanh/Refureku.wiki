@@ -4,6 +4,11 @@
   - [Inject reflection code](Inject-reflection-code)
   - [Reflect entities](Reflect-entities)
 - Features
+  - [Entity cast](Entity-cast)
+  - [Type](Type)
+  - Native properties
+  - Create custom properties
+  - Reflect incomplete types
 - Framework Overview
   - [[Entity]]
   - [[Archetype]]

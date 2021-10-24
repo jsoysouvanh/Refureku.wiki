@@ -1,7 +1,7 @@
 To add reflection to your program, Refureku generates reflection metadata in separate files, that must be injected in your own code. Whenever you add reflected entities to one of you header files, you must ensure that you follow the below rules:
 
 1. Include the generated header file in your header file.
-2. Add the file macro at the very end of your header file.
+2. Add the file macro at the **very end** of your header file.
 
 ```cpp
 //Example.h

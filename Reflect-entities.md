@@ -1,42 +1,184 @@
-Once you've setup the generator as explained in [this part](https://github.com/jsoysouvanh/Refureku/#getting-started), metadata will be generated for the macroed entities contained in included files.
-To integrate those reflection metadata to your program, you'll have to follow a few steps:
-1. Include the generated file to your header file. For example, if your file is called "Example.h", you'll have to include "Example.rfk.h" (generated file extension and location are customizable). This include **MUST** be the last included file before you write your reflected entity.
+## Index
+
+- [Reflection macro](#reflection-macro)
+  - [Struct](#struct)
+  - [Class](#class)
+  - [Class/Struct template](#classstruct-template)
+  - [Field / Static field](#field--static-field)
+  - [Method / Static method](#method--static-method)
+  - [Enum / Enum class](#enum--enum-class)
+  - [Enum value](#enum-value)
+  - [Function](#function)
+  - [Variable](#variable)
+  - [Namespace](#namespace)
+  - [Change reflection macro names](#change-reflection-macro-names)
+- [ParseAllNested property](#parseallnested-property)
+- [Code generator setting](#code-generator-setting)
+
+There are a few ways to reflect entities. The most conventional way to do this is to attach a macro to the reflected entity declaration, but it is also possible to reflect multiple entities at once.
+
+## Reflection macro
+### Struct
 
 ```cpp
-//Example.h
-#pragma once
-
-#include <string>
-
-#include "AnotherExample.h"
-
-//The Generated folder depends on the FileGenerator::settings.outputDirectory setting
-//The ".rfk.h" extension depends on the FileGenerator::settings.generatedFilesExtension setting
-#include "Generated/Example.rfk.h"
+struct STRUCT() ExampleStruct
+{
+    ExampleStruct_GENERATED //Inject code in the struct
+};
 ```
 
-2. Add the reflection macro to any entity you want to reflect.
+### Class
+
 ```cpp
-enum class RFKEnum() ExampleEnum
+class CLASS() ExampleClass
+{
+    ExampleClass_GENERATED //Inject code in the class
+};
+```
+
+> **Note**: For nested structs and classes, the generated macro name contains the names of the outer entities as well to avoid name collisions:
+>
+> ```cpp
+> namespace ReflectedNamespace NAMESPACE()
+> {
+>     class CLASS() ExampleClass
+>     {
+>         ReflectedNamespace_ExampleClass_GENERATED
+>     };
+> }
+> ```
+>
+> ```cpp
+> class CLASS() OuterClass
+> {
+>     class CLASS() ExampleClass
+>     {
+>         OuterClass_ExampleClass_GENERATED
+>     };
+>
+>     OuterClass_GENERATED
+> };
+> ```
+
+### Class/Struct template
+
+```cpp
+//TestClassTemplate.h
+
+template <typename T>
+class CLASS() TestClassTemplate
+{
+    TestClassTemplate_T_GENERATED
+};
+
+File_TestClassTemplate_GENERATED //file macro
+
+//Must write 1 explicit instantiation AFTER the file macro
+//The template parameter type doesn't matter
+template class CLASS() TestClassTemplate<int>;
+```
+
+### Field / Static field
+
+```cpp
+class CLASS() ExampleClass
+{
+    FIELD()
+    int reflectedField;
+
+    //Can be written inline as well
+    FIELD() static int reflectedStaticField;
+
+    ExampleClass_GENERATED
+};
+```
+
+### Method / Static method
+
+```cpp
+class CLASS() ExampleClass
+{
+    METHOD()
+    void reflectedMethod();
+
+    //Can be written inline as well
+    METHOD() static void reflectedStaticMethod();
+
+    ExampleClass_GENERATED
+};
+```
+
+### Enum / Enum class
+
+```cpp
+//Just remove class keyword for a simple enum
+enum class ENUM() ExampleEnum
 {
 };
 ```
-Some settings also allow to reflect entities without having to bother with these macros. If you set the **FileParserFactory::parsingSettings.shouldParseAllEntities** setting to true, all entities contained in parsed files will be reflected whether they have the macro or not. See also the [ParseAllNested property](https://github.com/jsoysouvanh/Kodgen#parseallnested-namespace--struct--class).
 
-3. 　Write **File_GENERATED** at the end of your file. This macro wraps all reflection registration boilerplate so that the user do not have to care about it.
+### Enum value
 
-A typical header file would look like:
+When an enum/enum class is reflected, all its enum values are also reflected by default. The enum value macro can still be used to attach properties to enum values:
 
 ```cpp
-//Example.h
-#pragma once
+enum class ENUM() ExampleEnum
+{
+    Value1 ENUMVALUE(CustomProperty) = 0
+};
+```
 
-//Some includes
-//...
+### Function
 
-#include "Generated/Example.rfk.h" //This is the last include before writing reflected entities
+```cpp
+FUNCTION()
+void reflectedFunction();
 
-//Some code with reflected entities
+//Can be written inline as well
+FUNCTION() void reflectedFunction2();
+```
 
-File_GENERATED
+### Variable
+
+```cpp
+VARIABLE()
+int reflectedVariable;
+
+//Can be written inline as well
+VARIABLE() float reflectedVariable2;
+```
+
+### Namespace
+
+```cpp
+//Note that the macro is AFTER the namespace name
+namespace reflected_namespace NAMESPACE()
+{
+}
+```
+
+### Change reflection macro names
+The reflection macro name for each entity can be changed by updating the values of [Entity]macroName in the **RefurekuSettings.toml** file:
+
+```toml
+[ParsingSettings]
+enumMacroName = "MYENUM"
+```
+
+We can now write:
+```cpp
+enum class MYENUM() ReflectedEnum {};
+```
+
+> **Warning**: You must ensure that entity macro names don't collide with other symbol names in the program, or it will lead to weird compilation errors. For example enum (c++ keyword) and Enum (rfk::Enum) are forbidden.
+
+## ParseAllNested property
+[See here.]()
+
+## Code generator setting
+In the **RefurekuSettings.toml** file, it is possible to turn the **shouldParseAllEntities** option to true to automatically reflect all entities contained in parsed files.
+
+```toml
+[ParsingSettings]
+shouldParseAllEntities = true
 ```
