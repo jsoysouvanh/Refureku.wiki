@@ -10,15 +10,8 @@
   - [Properties](Properties)
     - Native properties
     - Create custom properties
-  - Reflect incomplete types
+  - Class template reflection
+  - Incomplete type reflection
+  - Manual reflection
   - Read/Write variables
   - Find and call functions
-- Framework Overview
-  - [[Entity]]
-  - [[Archetype]]
-    - [Struct & Class](Struct-&-Class)
-    - [Enum](Enum-&-EnumValue)
-  - [[Variable]]
-  - [[Field]]
-  - [[Function]]
-  - [[Method]]
