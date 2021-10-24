@@ -11,7 +11,7 @@
     - [Native properties](Native-properties)
     - [Create custom properties](Create-custom-properties)
   - [Class template reflection](Class-template-reflection)
-  - Incomplete type reflection
+  - [Incomplete type reflection](Incomplete-type-reflection)
   - Manual reflection
   - Read/Write variables
   - Find and call functions
