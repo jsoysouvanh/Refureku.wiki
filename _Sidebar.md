@@ -19,6 +19,6 @@
     - [Enum](Enum-manual-reflection)
     - [Struct/Class](Struct-Class-manual-reflection)
     - Struct/Class template
-    - Variables
-    - Functions
-    - Namespaces
+    - [Variable](Variable-manual-reflection)
+    - [Function](Function-manual-reflection)
+    - [Namespace](Namespace-manual-reflection)

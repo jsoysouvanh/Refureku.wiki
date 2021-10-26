@@ -9,8 +9,8 @@ enum class EThirdPartyEnum : uint8_t
 };
 ```
 
-## Specialize the getEnum<> method
-First, create a header file that includes the third party enum and specializes the rfk::getEnum method:
+## Specialize the rfk::getEnum<> function
+First, create a header file that includes the third party enum and specializes the rfk::getEnum function:
 
 ```cpp
 //ManualEnumReflection.h
