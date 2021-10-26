@@ -15,4 +15,10 @@
   - [Class template reflection](Class-template-reflection)
   - [Incomplete type reflection](Incomplete-type-reflection)
   - [Instantiate a class](Instantiate-a-class)
-  - Manual reflection
+  - [Manual reflection](Manual-reflection)
+    - [Enum](Enum-manual-reflection)
+    - [Struct/Class](Struct-Class-manual-reflection)
+    - Struct/Class template
+    - Variables
+    - Functions
+    - Namespaces

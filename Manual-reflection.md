@@ -1,0 +1,1 @@
+Sometimes it is not possible to add reflection annotations or inject code, in third party libraries for example. However it is still possible to reflect those entities, at least partially.
