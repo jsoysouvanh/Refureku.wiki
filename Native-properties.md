@@ -1,9 +1,19 @@
+## Index
 
 - [ParseAllNested](#parseallnested)
-- [CustomInstantiator](#instantiator)
+- [Instantiator](#instantiator)
 - [PropertySettings](#propertysettings)
 
-### ParseAllNested
+**All** native properties **must be written** with their namespace. The code generator will not work properly if one writes:
+```cpp
+namespace ExampleNamespace NAMESPACE(ParseAllNested) {}
+```
+instead of:
+```cpp
+namespace ExampleNamespace NAMESPACE(kodgen::ParseAllNested) {}
+```
+
+## ParseAllNested
 **Valid entities**: Namespace, Struct, Class
 
 The ParseAllNested property is a hint to the code generator to reflect all nested entities automatically.
@@ -18,7 +28,7 @@ namespace ExampleNamespace NAMESPACE(kodgen::ParseAllNested)
 };
 ```
 
-### Instantiator
+## Instantiator
 **Valid entity**: Static method returning rfk::SharedPtr\<OuterClass>
 
 The Instantiator property is used to provide custom ways of instantiating a struct or class through the rfk::Struct::makeSharedInstance method. A Instantiator tagged method **MUST** be static and return a rfk::SharedPtr to the outer class. If the method doesn't fulfill those requirements, the compilation will fail with an explicit error message.
@@ -51,7 +61,7 @@ rfk::Class const* c = ExampleClass::staticGetArchetype();
 rfk::SharedPtr<ExampleClass> instance = c.makeSharedInstance<ExampleClass>(42, 3.14f);
 ```
 
-### PropertySettings
+## PropertySettings
 **Valid entity**: Struct or Class deriving from rfk::Property
 
 PropertySettings allows to define how a property should be used. It takes 3 parameters (the 2nd and 3rd ones being optional):
