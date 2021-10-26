@@ -10,30 +10,11 @@ When a class template is reflected, the class template itself as well as all its
 template <typename T, typename U>
 class CLASS() ExampleClassTemplate
 {
-    ExampleClassTemplate_T_U_GENERATED
+    ExampleClassTemplate_GENERATED
 };
-
-File_ExampleClassTemplate_GENERATED
-
-//After end file macro
-template class CLASS() ExampleClassTemplate<void, void>;
 ```
 
-Reflecting a class template is slightly different than reflecting a simple class:  
-1. The generated class macro must include the name of template parameters
-
-```cpp
-ExampleClassTemplate_T_U_GENERATED //T and U are included in the name
-```
-
-2. One explicit instantiation must be written right after the file end macro.
-
-```cpp
-//Provided template arguments do not matter, but they must be valid
-template class CLASS() ExampleClassTemplate<void, void>;
-```
-
-3. If the template parameters include different template parameter types (at least 2 of type template parameters, non-type template parameters and template template parameters), the user must manually define the base getArchetype overload for that template configuration in the rfk namespace **BEFORE** declaring the template class.
+Reflecting a class template is slightly different than reflecting a simple class: if the template parameters include different template parameter types (at least 2 of type template parameters, non-type template parameters and template template parameters), the user must manually define the base getArchetype overload for that template configuration in the rfk namespace **BEFORE** declaring the template class.
 
 ```cpp
 namespace rfk
@@ -47,12 +28,8 @@ namespace rfk
 template <typename T, std::size_t Size>
 class CLASS() Array
 {
-    Array_T_Size_GENERATED
+    Array_GENERATED
 };
-
-File_Array_GENERATED //End file macro
-
-template class CLASS() Array<int, 0u>;
 ```
 
 > **Note**: The auto keyword for non-type template parameters is not supported and will lead to compilation errors.
