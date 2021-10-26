@@ -13,7 +13,7 @@ In any source file, create a function to create our function metadata:
 #include <string_view>
 #include <Refureku/TypeInfo/Functions/Function.h>
 
-rfk::Function const& getFunction_thirdPartyFunction() noexcept
+static rfk::Function const& getFunction_thirdPartyFunction() noexcept
 {
 	static bool initialized = false;
 	static rfk::Function func("thirdPartyFunction",

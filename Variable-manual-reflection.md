@@ -13,7 +13,7 @@ In any source file, create a function to create our variable metadata:
 #include <string_view>
 #include <Refureku/TypeInfo/Variables/Variable.h>
 
-rfk::Variable const& getVariable_thirdPartyVariable() noexcept
+static rfk::Variable const& getVariable_thirdPartyVariable() noexcept
 {
 	static rfk::Variable var("thirdPartyVariable",
 							 std::hash<std::string_view>()("thirdPartyVariable"),
