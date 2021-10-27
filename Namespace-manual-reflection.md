@@ -80,14 +80,11 @@ static rfk::NamespaceFragment const& getNamespaceFragment_nested_third_party_nam
 		initialized = true;
 
 		fragment.setNestedEntitiesCapacity(1u);
-		fragment.addNestedEntity(&getFunction_thirdPartyFunc());
+		fragment.addNestedEntity(getFunction_thirdPartyFunc());
 	}
 
 	return fragment;
 }
-
-//All namespaces, including nested ones must be registered to the database
-rfk::NamespaceFragmentRegisterer nested_third_party_namespace_registerer(getNamespaceFragment_nested_third_party_namespace(), false);
 ```
 
 And finally, the most outer namespace:
@@ -103,12 +100,12 @@ static rfk::NamespaceFragment const& getNamespaceFragment_third_party_namespace(
 		initialized = true;
 
 		fragment.setNestedEntitiesCapacity(2u);
-		fragment.addNestedEntity(nested_third_party_namespace_registerer.getNamespaceInstance());
-		fragment.addNestedEntity(rfk::getEnum<third_party_namespace::ThirdPartyEnum>());
+		fragment.addNestedEntity(getNamespaceFragment_nested_third_party_namespace());
+		fragment.addNestedEntity(*rfk::getEnum<third_party_namespace::ThirdPartyEnum>());
 	}
 
 	return fragment;
 }
 
-rfk::NamespaceFragmentRegisterer third_party_namespace_registerer(getNamespaceFragment_third_party_namespace(), true);
+rfk::NamespaceFragmentRegisterer third_party_namespace_registerer(getNamespaceFragment_third_party_namespace());
 ```
