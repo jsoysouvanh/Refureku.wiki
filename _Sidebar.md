@@ -18,7 +18,7 @@
   - [Manual reflection](Manual-reflection)
     - [Enum](Enum-manual-reflection)
     - [Struct/Class](Struct-Class-manual-reflection)
-    - Struct/Class template
+    - [Struct/Class template](Struct-Class-template-manual-reflection)
     - [Variable](Variable-manual-reflection)
     - [Function](Function-manual-reflection)
     - [Namespace](Namespace-manual-reflection)
