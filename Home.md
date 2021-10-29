@@ -2,7 +2,7 @@
 
 Welcome to the Refureku wiki!
 
-Refureku is a powerful C++17 runtime reflection library. Is uses the [Kodgen](https://github.com/jsoysouvanh/Kodgen) code generator to generate reflection metadata and inject it in your program.v
+Refureku is a powerful C++17 runtime reflection library. It uses the [Kodgen](https://github.com/jsoysouvanh/Kodgen) code generator to generate reflection metadata and inject it in your program.
 
 ## Special thanks
-Special thanks to [Clément FAZILLEAU](https://github.com/cfazilleau) and [Maxime ROUFFET](https://github.com/mrouffet) for their precious feedbacks, and to [Jean-Daniel CHARDON](#TODO) for lending me a machine to fix MacOS support.
+Special thanks to [Clément FAZILLEAU](https://github.com/cfazilleau) and [Maxime ROUFFET](https://github.com/mrouffet) for their precious feedbacks, to [Jean-Daniel CHARDON](#TODO) for lending me a machine to fix MacOS support, and to [Salomé LYSIMAQUE-CHAPUIS](https://www.artstation.com/pomecannelle) for the amazing logo.
