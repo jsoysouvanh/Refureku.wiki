@@ -18,7 +18,7 @@ You can retrieve functions from the database by name, id or predicate.
 rfk::Function const* func = rfk::getDatabase().getFileLevelFunctionByName("function");
 ```
 
-Sometimes, a function or method has overloads with different types. For this specific situation, an template overload exists:
+Sometimes, a function or method has overloads with different types. For this specific situation, a template overload exists:
 
 ```cpp
 //Get the overload of the function "function" returning an int and taking a float and int as parameters
