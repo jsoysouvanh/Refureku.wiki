@@ -12,13 +12,13 @@
   - [_(optional)_ Run the tests](#optional-run-the-tests)
 
 ## Integrate Refureku in your program
-Concrete integration examples with cmake and Visual Studio are available in [this repository](https://github.com/jsoysouvanh/RefurekuIntegration).
+Concrete integration examples with CMake and Visual Studio are available in [this repository](https://github.com/jsoysouvanh/RefurekuIntegration).
 
 ### Get the binaries
-First of all, [get the latest binaries](https://github.com/jsoysouvanh/Refureku/releases/latest) available for your platform, or [build Refureku from source](#build-refureku-from-source). Binaries are available for Windows, Linux and MacOS in the Releases section of the github repository.
+First of all, [get the latest binaries](https://github.com/jsoysouvanh/Refureku/releases/latest) available for your platform, or [build Refureku from source](#build-refureku-from-source). Binaries are available for Windows, Linux and MacOS in the Releases section of the Github repository.
 
 ### Project settings
-This step by step tutorial shows how to proceed with CMake, but it can be translated to any build system.
+This step-by-step tutorial shows how to proceed with CMake, but it can be translated to any build system.
 
 1. First, make sure you compile in c++17 or later:
 
@@ -32,7 +32,7 @@ target_compile_features(MyAmazingProgram PUBLIC cxx_std_17)
 target_include_directories(MyAmazingProgram PUBLIC Path/To/Refureku/Include)
 ```
 
-3. Link againt Refureku:
+3. Link against Refureku:
 
 ```cmake
 target_link_directories(MyAmazingProgram PRIVATE Path/To/Refureku/Bin)
@@ -58,13 +58,13 @@ The provided template contains all the available properties, but we are going to
 
 > **Note**: All the paths must be written between ''' '''' and must be absolute or relative to your **working directory** specified in the previous step (add_custom_target command in CMake). 
 
-1. **toProcessDirectories**: A list of directories containing files with reflected entities. Just add you main include directory.
+1. **toProcessDirectories**: A list of directories containing files with reflected entities. Just add your main include directory.
 
 ```toml
 toProcessDirectories = [ '''./Include''' ] #Replace by the path to your include project's main include directory.
 ```
 
-> **Note:** If your project contains a lot of non-reflected files, you might want to group all your reflected files in specific directories and use them in place of your global include directory to speed-up the code generation process.
+> **Note:** If your project contains a lot of non-reflected files, you might want to group all your reflected files in specific directories and use them in place of your global include directory to speed up the code generation process.
 
 2. **ignoredDirectories**: A list of directories the generator should ignore. It is common to always ignore the output directory since we don't want to generate code for the generated code itself.
 
@@ -94,7 +94,7 @@ compilerExeName = "clang++"
 ```
 
 ### Integration test
-Before running your program, make sure that the Refureku dynamic library is in a suitable directory (tipically next to your executable), and that libclang is next to the RefurekuGenerator. Additionally, Windows users should make sure vswhere.exe is next to the RefurekuGenerator as well.  
+Before running your program, make sure that the Refureku dynamic library is in a suitable directory (typically next to your executable), and that libclang is next to the RefurekuGenerator. Additionally, Windows users should make sure vswhere.exe is next to the RefurekuGenerator as well.  
 
 We should be ready to test the integration! Add the following test file in your include directory:
 
@@ -151,7 +151,7 @@ Most common generators include:
   - Ninja
   - Type cmake -G for more information
 
-> **Note:** If you use Visual Studio generator, the default target platform may vary so you should specify it explicitely. See the [generator documentation](https://cmake.org/cmake/help/v3.15/generator/Visual%20Studio%2016%202019.html) for more information.
+> **Note:** If you use Visual Studio generator, the default target platform may vary so you should specify it explicitly. See the [generator documentation](https://cmake.org/cmake/help/v3.15/generator/Visual%20Studio%2016%202019.html) for more information.
 > ```shell
 > > cmake -B Build/Release -DCMAKE_BUILD_TYPE=Release -G "Visual Studio 16 2019" -A x64
 > ```
