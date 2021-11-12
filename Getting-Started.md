@@ -12,7 +12,7 @@
   - [_(optional)_ Run the tests](#optional-run-the-tests)
 
 ## Integrate Refureku in your program
-Concrete integration examples with CMake and Visual Studio are available in [this repository](https://github.com/jsoysouvanh/RefurekuIntegration).
+Concrete integration examples with CMake and Visual Studio are available in [this repository](https://github.com/jsoysouvanh/RefurekuIntegration) (/LibraryIntegration).
 
 ### Get the binaries
 First of all, [get the latest binaries](https://github.com/jsoysouvanh/Refureku/releases/latest) available for your platform, or [build Refureku from source](#build-refureku-from-source). Binaries are available for Windows, Linux and MacOS in the Releases section of the Github repository.
