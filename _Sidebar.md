@@ -22,3 +22,4 @@
     - [Variable](Variable-manual-reflection)
     - [Function](Function-manual-reflection)
     - [Namespace](Namespace-manual-reflection)
+- [Limitations](Limitations)
