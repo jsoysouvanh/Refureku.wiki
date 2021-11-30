@@ -20,7 +20,7 @@ First of all, [get the latest binaries](https://github.com/jsoysouvanh/Refureku/
 ### Project settings
 This step-by-step tutorial shows how to proceed with CMake, but it can be translated to any build system.
 
-1. First, make sure you compile in c++17 or later:
+1. First, make sure you compile in C++17 or later:
 
 ```cmake
 target_compile_features(MyAmazingProgram PUBLIC cxx_std_17)
@@ -143,6 +143,7 @@ Clone the git repository **with its submodules**:
 ```shell
 > cmake -B Build/Release -DCMAKE_BUILD_TYPE=Release -G "<Generator>"
 ```
+> **Note:** If you don't plan to run tests, you can add the `-DBUILD_TESTING=OFF` cmake option to build faster (the googletests dependency won't be fetched).
 
 Most common generators include:
   - Visual Studio 15 2017
@@ -172,3 +173,5 @@ You will find built executables / shared libraries in **Refureku/Build/Release/B
 > cd Build/Release
 > ctest -C Release -V -R RefurekuTests
 ```
+
+> **Note:** The RefurekuTests target does not exist if you specified the `-DBUILD_TESTING=OFF` when generating the project. If you want to run tests, regenerate the project without this flag.
