@@ -9,3 +9,6 @@ Now, it looks like using a single symbol from a source file pulls all its symbol
 
 ## Protected and private inheritance
 Protected and private inheritance are not completely supported by Refureku. Specifically, it can't handle reflected fields propagation and will produce a compilation error. Using protected/private inheritance on classes without fields should not cause any problem.
+
+## Virtual inheritance
+Virtual inheritance is not supported by Refureku. Internally, Refureku computes at compile time the memory offset between classes being part of the same inheritance tree for its dynamicCast implementation. In the case of virtual inheritance, there's no way to retrieve this memory offset at compile time, causing a crash at startup.
