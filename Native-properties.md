@@ -29,11 +29,11 @@ namespace ExampleNamespace NAMESPACE(kodgen::ParseAllNested)
 ```
 
 ## Instantiator
-**Valid entity**: Static method returning rfk::SharedPtr\<OuterClass>
+**Valid entity**: Static method returning `rfk::SharedPtr<OuterClass>` or `rfk::UniquePtr<OuterClass>`.
 
-The Instantiator property is used to provide custom ways of instantiating a struct or class through the rfk::Struct::makeSharedInstance method. A Instantiator tagged method **MUST** be static and return a rfk::SharedPtr to the outer class. If the method doesn't fulfill those requirements, the compilation will fail with an explicit error message.
+The Instantiator property is used to provide custom ways of instantiating a struct or class through the `rfk::Struct::makeSharedInstance` and `rfk::makeUniqueInstance` methods. An Instantiator tagged method **MUST** be static and return a `rfk::SharedPtr` or `rfk::UniquePtr` to the outer class. If the method doesn't fulfill those requirements, the compilation will fail with an explicit error message.
 
-Using the Instantiator property on a parameterless method will override the default instantiator of the class.
+Using the Instantiator property on a parameterless method will override the default instantiator of the class (which is a simple call to the default constructor if it exists).
 
 ```cpp
 class CLASS() ExampleClass
@@ -52,7 +52,7 @@ class CLASS() ExampleClass
 };
 ```
 
-Now, the rfk::Struct::makeSharedInstance will automatically call the customInstantiator method if the provided parameters match:
+Now, the `rfk::Struct::makeSharedInstance` will automatically call the customInstantiator method if the provided parameters match:
 
 ```cpp
 rfk::Class const* c = ExampleClass::staticGetArchetype();
@@ -60,6 +60,11 @@ rfk::Class const* c = ExampleClass::staticGetArchetype();
 //ExampleClass will be instantiated through customInstantiator
 rfk::SharedPtr<ExampleClass> instance = c.makeSharedInstance<ExampleClass>(42, 3.14f);
 ```
+
+Instantiators returning `rfk::SharedPtr` are usable only through a `rfk::Struct::makeSharedInstance` call.  
+Instantiators returning `rfk::UniquePtr` are usable through both `rfk::Struct::makeUniqueInstance` and `rfk::Struct::makeSharedInstance`. However, note that there is a small performance overhead when the `rfk::Struct::makeSharedInstance` internally uses a unique instantiator since it first instantiates a `rfk::UniquePtr` which pointer is released and then passed to a new `rfk::SharedPtr`.
+
+ Unique and shared instantiators are split to allow providing **custom deleters**, which is only possible for shared pointers without changing the actual return type (the custom deleter type is erased).
 
 ## PropertySettings
 **Valid entity**: Struct or Class deriving from rfk::Property
