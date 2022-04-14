@@ -22,4 +22,5 @@
     - [Variable](Variable-manual-reflection)
     - [Function](Function-manual-reflection)
     - [Namespace](Namespace-manual-reflection)
+  - [Dynamic libraries handling](Dynamic-libraries-handling)
 - [Limitations](Limitations)
