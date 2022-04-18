@@ -14,7 +14,8 @@ namespace ExampleNamespace NAMESPACE(kodgen::ParseAllNested) {}
 ```
 
 ## ParseAllNested
-**Valid entities**: Namespace, Struct, Class
+**Valid entities**: Namespace, Struct, Class  
+**Header file**: `Refureku/Properties/ParseAllNested.h`
 
 The ParseAllNested property is a hint to the code generator to reflect all nested entities automatically.
 
@@ -29,13 +30,16 @@ namespace ExampleNamespace NAMESPACE(kodgen::ParseAllNested)
 ```
 
 ## Instantiator
-**Valid entity**: Static method returning `rfk::SharedPtr<OuterClass>` or `rfk::UniquePtr<OuterClass>`.
+**Valid entity**: Static method returning `rfk::SharedPtr<OuterClass>` or `rfk::UniquePtr<OuterClass>`.  
+**Header file**: `Refureku/Properties/Instantiator.h`
 
 The Instantiator property is used to provide custom ways of instantiating a struct or class through the `rfk::Struct::makeSharedInstance` and `rfk::makeUniqueInstance` methods. An Instantiator tagged method **MUST** be static and return a `rfk::SharedPtr` or `rfk::UniquePtr` to the outer class. If the method doesn't fulfill those requirements, the compilation will fail with an explicit error message.
 
 Using the Instantiator property on a parameterless method will override the default instantiator of the class (which is a simple call to the default constructor if it exists).
 
 ```cpp
+#include <Refureku/Properties/Instantiator.h>
+
 class CLASS() ExampleClass
 {
     private:
@@ -67,7 +71,8 @@ Instantiators returning `rfk::UniquePtr` are usable through both `rfk::Struct::m
  Unique and shared instantiators are split to allow providing **custom deleters**, which is only possible for shared pointers without changing the actual return type (the custom deleter type is erased).
 
 ## PropertySettings
-**Valid entity**: Struct or Class deriving from rfk::Property
+**Valid entity**: Struct or Class deriving from rfk::Property  
+**Header file**: `Refureku/Properties/PropertySettings.h`
 
 PropertySettings allows to define how a property should be used. It takes 3 parameters (the 2nd and 3rd ones being optional):
 1. targetEntityKind: The kind of entities the property can be attached to. Use the | operator to make a mask of all entities the property can be attached to.
