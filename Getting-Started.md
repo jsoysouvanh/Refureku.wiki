@@ -10,6 +10,8 @@
   - [Generate the project](#generate-the-project)
   - [Build the library and code generator](#build-the-library-and-code-generator)
   - [_(optional)_ Run the tests](#optional-run-the-tests)
+- [Embed Refureku using Git submodules and CMake](#embed-refureku-using-git-submodules-and-cmake)
+- [Common issues](#common-issues)
 
 ## Integrate Refureku in your program
 Concrete integration examples with CMake and Visual Studio are available in [this repository](https://github.com/jsoysouvanh/RefurekuIntegration) (/LibraryIntegration).
@@ -50,8 +52,6 @@ add_dependencies(MyAmazingProgram RunRefurekuGenerator)
 ```
 
 > **Note:** A template RefurekuSettings.toml file is distributed in the binaries, and is also available in the git repository.  
-
-5. **_(Linux only)_** On Linux systems, the shipped `libclang.so` library used by the code generator has other dependencies that might not be installed on your machine, resulting in an error when compiling/running the generator. Installing the missing libraries using the `apt-get install` command should fix the problem.
 
 ### Generator configuration
 The Refureku code generator shipped with the binaries uses the configuration stored in the RefurekuSettings.toml file to generate appropriate code for your program. If you want to customize further the generation process, you might want to [integrate the code generator](#TODO) yourself.  
@@ -177,3 +177,35 @@ You will find built executables / shared libraries in **Refureku/Build/Release/B
 ```
 
 > **Note:** The RefurekuTests target does not exist if you specified the `-DBUILD_TESTING=OFF` when generating the project. If you want to run tests, regenerate the project without this flag.
+
+## Embed Refureku using Git submodules and CMake
+### Add Refureku as a project submodule
+```shell
+> git submodule add https://github.com/jsoysouvanh/Refureku.git
+```
+
+> **Note:** There are several commandline options available to rename the cloned repository or clone it in a specific location of your repository. Check the [git-submodule command documentation](https://git-scm.com/docs/git-submodule) for more information.
+
+### Include Refureku from your repository CMake
+```cmake
+add_subdirectory(Path/To/Refureku/Dir)
+```
+
+### Link your program to Refureku
+```cmake
+refureku_setup_target(
+  TARGET MyAmazingProgram
+  WORK_DIR ${PROJECT_SOURCE_DIR}
+  RFK_SETTINGS_DIR_PATH ${PROJECT_SOURCE_DIR}
+  RFK_SETTINGS_FILENAME "RefurekuSettings.toml"
+)
+```
+
+The `refureku_setup_target` function already takes care of the linking phase as well as the code generation workflow, so you don't have to add anything else to your cmake.  
+Note that `WORK_DIR`, `RFK_SETTINGS_DIR_PATH` and `RFK_SETTINGS_FILENAME` are optional arguments so you can omit them if you don't have specific values to provide.  
+
+Once you've completed these steps, you can [setup the generator settings as described in this section](#generator-configuration).
+
+
+## Common issues
+1. On Linux systems, the shipped `libclang.so` library used by the code generator has other dependencies that might not be installed on your machine, resulting in an error when compiling/running the generator. Installing the missing libraries using the `apt-get install` command should fix the problem.
