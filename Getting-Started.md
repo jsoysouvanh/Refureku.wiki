@@ -49,7 +49,9 @@ add_custom_target(RunRefurekuGenerator
 add_dependencies(MyAmazingProgram RunRefurekuGenerator)
 ```
 
-> **Note:** A template RefurekuSettings.toml file is distributed in the binaries, and is also available in the git repository.
+> **Note:** A template RefurekuSettings.toml file is distributed in the binaries, and is also available in the git repository.  
+
+5. **_(Linux only)_** On Linux systems, the shipped `libclang.so` library used by the code generator has other dependencies that might not be installed on your machine, resulting in an error when compiling/running the generator. Installing the missing libraries using the `apt-get install` command should fix the problem.
 
 ### Generator configuration
 The Refureku code generator shipped with the binaries uses the configuration stored in the RefurekuSettings.toml file to generate appropriate code for your program. If you want to customize further the generation process, you might want to [integrate the code generator](#TODO) yourself.  
