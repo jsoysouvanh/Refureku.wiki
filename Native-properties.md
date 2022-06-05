@@ -80,7 +80,7 @@ PropertySettings allows to define how a property should be used. It takes 3 para
 3. shouldInherit: This argument is only relevant if targetEntityKind contains at least one of Struct, Class or Method. When set to true, this property will be inherited by structs/classes inheriting from any struct/class using this property. It works the same for methods override.  
 
 ```cpp
-#include <Refureku/TypeInfo/Properties/PropertySettings.h>
+#include <Refureku/Properties/PropertySettings.h>
 
 class CLASS(rfk::PropertySettings(rfk::EEntityKind::Class | rfk::EEntityKind::Function, false, true))
     ExampleProperty : public rfk::Property
